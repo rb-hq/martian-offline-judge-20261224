@@ -147,5 +147,6 @@
   "judge|https://github.com/calcom/cal.com/pull/14740": "740f281262c0fca1ef7ff5e151f3cd855b1b502bd7cb110a7b949af39ed39bc0",
   "judge|https://github.com/calcom/cal.com/pull/10600": "01ea52b4e929a8f8d1ac544523863637d4804edae82b86ebd21ef3e35ac7fbfc",
   "judge|https://github.com/calcom/cal.com/pull/10967": "d8714411a17bcbe572c8f816f6ff691a408c0416e0e74eee23294368a0035432",
-  "judge|https://github.com/calcom/cal.com/pull/8087": "7a64b24fa487e0b78091f82943b7ac93fabef32fd9b2a80111cf65e550c4d8c3"
+  "judge|https://github.com/calcom/cal.com/pull/8087": "7a64b24fa487e0b78091f82943b7ac93fabef32fd9b2a80111cf65e550c4d8c3",
+  "judge|https://github.com/ai-code-review-evaluation/discourse-graphite/pull/2": "ef7d1f1e44e480b3e67c27c4cd8163b11c1cf1fdca01d6578040ddbdb6512c22"
 }

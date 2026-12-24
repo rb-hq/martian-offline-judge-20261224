@@ -12,10 +12,10 @@
           "reasoning": "Both comments identify the same issue: Italian text appears instead of Lithuanian in the messages_lt.properties file, which should contain Lithuanian translations."
         },
         {
-          "golden_comment": "The totpStep1 value uses Traditional Chinese terms in the Simplified Chinese file (zh_CN), which is likely incorrect for this locale. Please verify the locale‑appropriate translation.",
+          "golden_comment": "The totpStep1 value uses Traditional Chinese terms in the Simplified Chinese file (zh_CN), which is likely incorrect for this locale. Please verify the locale\u2011appropriate translation.",
           "severity": "Medium",
           "category": "doc_defect",
-          "matched_candidate": "In themes/src/main/resources-community/theme/base/account/messages/messages_zh_CN.properties line 112, totpStep1 uses Traditional Chinese characters (手機, 安裝, 應用程式); replace with Simplified Chinese equivalents (手机, 安装, 应用程序).",
+          "matched_candidate": "In themes/src/main/resources-community/theme/base/account/messages/messages_zh_CN.properties line 112, totpStep1 uses Traditional Chinese characters (\u624b\u6a5f, \u5b89\u88dd, \u61c9\u7528\u7a0b\u5f0f); replace with Simplified Chinese equivalents (\u624b\u673a, \u5b89\u88c5, \u5e94\u7528\u7a0b\u5e8f).",
           "confidence": 0.98,
           "reasoning": "The candidate identifies the same issue: totpStep1 in the zh_CN properties file uses Traditional Chinese characters/terms instead of Simplified Chinese, matching the golden comment's concern about locale-inappropriate Traditional Chinese in the Simplified Chinese file."
         },
@@ -85,7 +85,7 @@
           "reasoning": "The candidate describes the exact same bug: the AccessTokenContext constructor validates grantType twice instead of rawTokenId, allowing a null rawTokenId to pass validation. Wording differs slightly but the underlying issue is identical."
         },
         {
-          "golden_comment": "In isAccessTokenId, the substring for the grant shortcut and the equality check look inverted: the grant shortcut occupies indices 4–5 (substring(4,6)), and a match should return true (combined with UUID check), not false.",
+          "golden_comment": "In isAccessTokenId, the substring for the grant shortcut and the equality check look inverted: the grant shortcut occupies indices 4\u20135 (substring(4,6)), and a match should return true (combined with UUID check), not false.",
           "severity": "High",
           "category": "bug",
           "matched_candidate": "AssertEvents.isAccessTokenId has inverted logic: it returns false when the grant shortcut matches, but should return false when it does not match.",
@@ -425,7 +425,7 @@
       "skipped": false,
       "true_positives": [
         {
-          "golden_comment": "The reader thread isn’t waited for; flipping deletedAll to true and asserting immediately can race and miss exceptions added just after the flag change, making this test flaky.",
+          "golden_comment": "The reader thread isn\u2019t waited for; flipping deletedAll to true and asserting immediately can race and miss exceptions added just after the flag change, making this test flaky.",
           "severity": "Medium",
           "category": "concurrency",
           "matched_candidate": "The reader thread in GroupTest is never joined before asserting on caughtExceptions, creating a race condition where exceptions may be added after the assertion and causing flaky test failures or false passes.",
@@ -507,7 +507,7 @@
       "skipped": false,
       "true_positives": [
         {
-          "golden_comment": "In the SpanFlusher flush loop, metric tags inconsistently use 'shard' (e.g., in spans.buffer.flusher.produce and spans.buffer.segment_size_bytes) and 'shards' (in spans.buffer.flusher.wait_produce) for the same shard identifier value. This prevents correct metric aggregation across flush stages — dashboards and alerts filtering by tag 'shard' will miss data tagged as 'shards' and vice versa.",
+          "golden_comment": "In the SpanFlusher flush loop, metric tags inconsistently use 'shard' (e.g., in spans.buffer.flusher.produce and spans.buffer.segment_size_bytes) and 'shards' (in spans.buffer.flusher.wait_produce) for the same shard identifier value. This prevents correct metric aggregation across flush stages \u2014 dashboards and alerts filtering by tag 'shard' will miss data tagged as 'shards' and vice versa.",
           "severity": "Medium",
           "category": "bug",
           "matched_candidate": "Metric tag key naming is inconsistent: uses `shard` singular on some lines but `shards` plural on line 199, complicating metric querying",
@@ -547,7 +547,7 @@
           "category": "bug"
         },
         {
-          "golden_comment": "Sleep in test_consumer.py won’t actually wait because time.sleep was monkeypatched above; consider restoring sleep or using a different sync to ensure the flusher has time to process.",
+          "golden_comment": "Sleep in test_consumer.py won\u2019t actually wait because time.sleep was monkeypatched above; consider restoring sleep or using a different sync to ensure the flusher has time to process.",
           "severity": "Medium",
           "category": "test_gap"
         },
@@ -603,7 +603,7 @@
           "category": "bug",
           "matched_candidate": "Analytics recorded before feature flag check in organization_preprod_artifact_assemble; `request.user.id` may also error for anonymous users",
           "confidence": 0.95,
-          "reasoning": "The candidate's primary point—analytics are recorded before the feature flag check in organization_preprod_artifact_assemble—matches the golden comment's core issue that analytics get logged for all requests including those that 404 when the feature is disabled. The added note about request.user.id for anonymous users is extra but doesn't change the match."
+          "reasoning": "The candidate's primary point\u2014analytics are recorded before the feature flag check in organization_preprod_artifact_assemble\u2014matches the golden comment's core issue that analytics get logged for all requests including those that 404 when the feature is disabled. The added note about request.user.id for anonymous users is extra but doesn't change the match."
         }
       ],
       "false_positives": [
@@ -825,7 +825,7 @@
           "reasoning": "The candidate identifies the exact same issue: the evaluate method's docstring incorrectly states it returns a list of DetectorEvaluationResult, while it now returns a dict keyed by DetectorGroupKey."
         },
         {
-          "golden_comment": "Wrong value `6` passed for `group_2` occurrence — the data packet specifies `\"group_2\": 10`. Should be `10` to accurately reflect the test scenario, which will ensure the test produces the correct occurrence data.",
+          "golden_comment": "Wrong value `6` passed for `group_2` occurrence \u2014 the data packet specifies `\"group_2\": 10`. Should be `10` to accurately reflect the test scenario, which will ensure the test produces the correct occurrence data.",
           "severity": "Medium",
           "category": "test_gap",
           "matched_candidate": "Test call for group_2 passes value=6 while the data packet specifies group_2:10; it should pass value=10 for consistency (currently confusing even though the value parameter is unused).",
@@ -1065,7 +1065,7 @@
           "reasoning": "Both identify the same bug: the truthiness check `if client_sample_rate:` treats 0.0 as falsy, causing a valid sample rate of 0.0 to be skipped instead of set. The candidate even suggests the same fix (`is not None`)."
         },
         {
-          "golden_comment": "Using Python’s built-in hash() to build cache keys is non-deterministic across processes (hash randomization), so keys won’t match across workers and invalidate_upsampling_cache may fail to delete them. Use a deterministic serialization of project_ids for the cache key.",
+          "golden_comment": "Using Python\u2019s built-in hash() to build cache keys is non-deterministic across processes (hash randomization), so keys won\u2019t match across workers and invalidate_upsampling_cache may fail to delete them. Use a deterministic serialization of project_ids for the cache key.",
           "severity": "Low",
           "category": "data",
           "matched_candidate": "Cache key uses `hash(tuple(sorted(snuba_params.project_ids)))` which is non-deterministic across interpreter sessions (PYTHONHASHSEED) and collision-prone; replace with a deterministic representation such as joined sorted project IDs or a stable hex digest (error_upsampling.py line 27)",
@@ -1720,12 +1720,12 @@
       ],
       "false_negatives": [
         {
-          "golden_comment": "record_for_host compares lower(host) = ? but does not normalize the parameter’s case, so mixed‑case referer hosts may fail to match even though comparison intends to be case‑insensitive.",
+          "golden_comment": "record_for_host compares lower(host) = ? but does not normalize the parameter\u2019s case, so mixed\u2011case referer hosts may fail to match even though comparison intends to be case\u2011insensitive.",
           "severity": "Medium",
           "category": "bug"
         },
         {
-          "golden_comment": "Because this migration inserts embeddable_hosts rows with raw SQL, any existing embeddable_hosts values that include http:// or /https:// or path segments won’t go through the EmbeddableHost model’s normalization, so the new host lookup (which compares only the bare host) may fail for migrated data. Consider ensuring that migrated hosts are normalized to the same format as newly created EmbeddableHost records so existing embedding configurations keep working.",
+          "golden_comment": "Because this migration inserts embeddable_hosts rows with raw SQL, any existing embeddable_hosts values that include http:// or /https:// or path segments won\u2019t go through the EmbeddableHost model\u2019s normalization, so the new host lookup (which compares only the bare host) may fail for migrated data. Consider ensuring that migrated hosts are normalized to the same format as newly created EmbeddableHost records so existing embedding configurations keep working.",
           "severity": "High",
           "category": "data"
         },
@@ -2043,7 +2043,7 @@
           "category": "bug",
           "matched_candidate": "app/models/topic_embed.rb: `url` is interpolated unescaped into raw HTML anchor markup, allowing attribute/HTML injection; HTML-escape it.",
           "confidence": 0.75,
-          "reasoning": "The golden comment raises two concerns: (1) NoMethodError when contents is nil during string append, and (2) XSS from unescaped url interpolation in HTML. The candidate correctly identifies and describes issue (2)—the unescaped url interpolation allowing attribute/HTML injection—which is the same underlying XSS bug. It omits the nil-contents concern, so it is a partial but semantically accurate match on one of the golden issues."
+          "reasoning": "The golden comment raises two concerns: (1) NoMethodError when contents is nil during string append, and (2) XSS from unescaped url interpolation in HTML. The candidate correctly identifies and describes issue (2)\u2014the unescaped url interpolation allowing attribute/HTML injection\u2014which is the same underlying XSS bug. It omits the nil-contents concern, so it is a partial but semantically accurate match on one of the golden issues."
         },
         {
           "golden_comment": "The ERB block closes with end if, which is invalid Ruby/ERB and will raise at render; it should just be end to close the if block.",
@@ -2468,7 +2468,7 @@
           "reasoning": "The candidate describes the same underlying bug: a CalendarService caller assumes the OAuth refresh helper returns an integration token object with `.data`, while in the sync-enabled path the helper can return a fetch `Response`, causing runtime failure. Although it cites ZohoCRM rather than Google/Hubspot, it identifies the same return-type mismatch issue."
         },
         {
-          "golden_comment": "When the sync endpoint path is used, res is a fetch Response and has no .data; res?.data will be undefined and token.access_token will throw at runtime. This relies on a consistent return shape from refreshOAuthTokens, which isn’t guaranteed currently.",
+          "golden_comment": "When the sync endpoint path is used, res is a fetch Response and has no .data; res?.data will be undefined and token.access_token will throw at runtime. This relies on a consistent return shape from refreshOAuthTokens, which isn\u2019t guaranteed currently.",
           "severity": "High",
           "category": "bug",
           "matched_candidate": "refreshOAuthTokens returns a fetch Response when credential sharing is enabled but returns refreshFunction's result otherwise, causing callers expecting .data to crash.",
@@ -2811,7 +2811,7 @@
           "reasoning": "The candidate identifies the same logic inversion in the organization create handler: slug assignment is incorrectly gated by IS_TEAM_BILLING_ENABLED when it should be set when billing is disabled, matching the golden comment's description of the inverted condition and the resulting properties being mis-set."
         },
         {
-          "golden_comment": "The Calendar interface now requires createEvent(event, credentialId), but some implementations (e.g., Lark/Office365) still declare createEvent(event) only—this breaks the interface contract (also applies to other locations in the PR).",
+          "golden_comment": "The Calendar interface now requires createEvent(event, credentialId), but some implementations (e.g., Lark/Office365) still declare createEvent(event) only\u2014this breaks the interface contract (also applies to other locations in the PR).",
           "severity": "Low",
           "category": "api",
           "matched_candidate": "In packages/app-store/larkcalendar/lib/CalendarService.ts, createEvent is missing the credentialId parameter required by the Calendar interface, and createAttendees/updateEvent/deleteEvent signatures also need credentialId.",
@@ -2913,6 +2913,63 @@
       "fn": 0,
       "errors_count": 0,
       "precision": 0.25,
+      "recall": 1.0,
+      "tool": "coderabbit"
+    }
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/2": {
+    "coderabbit": {
+      "skipped": false,
+      "true_positives": [
+        {
+          "golden_comment": "logic: Potential nil pointer exception - if no TopicUser record exists, tu will be nil and calling methods on it will crash",
+          "severity": "High",
+          "category": "bug",
+          "matched_candidate": "`TopicUser.find_by` in `topics#unsubscribe` can return `nil` when no record exists; the record should be found or created",
+          "confidence": 0.92,
+          "reasoning": "Both identify the same underlying issue: `TopicUser.find_by` returns nil when no record exists, and the code then uses `tu`, potentially causing a nil pointer crash. The candidate's phrasing ('can return nil when no record exists') is a semantic match to the golden concern about a nil `tu` leading to a crash."
+        },
+        {
+          "golden_comment": "Typo in property name: 'stopNotificiationsText' should be 'stopNotificationsText' (missing 'n' in 'Notifications')",
+          "severity": "Low",
+          "category": "style",
+          "matched_candidate": "Misspelled `stopNotificiationsText` property/binding in the unsubscribe template and controller should be `stopNotificationsText`",
+          "confidence": 0.99,
+          "reasoning": "The candidate identifies the exact same typo in the property/binding name and the same correction as the golden comment."
+        }
+      ],
+      "false_positives": [
+        {
+          "candidate": "Missing trailing comma in the multiline `skip_before_filter` `only:` array in `app/controllers/topics_controller.rb`"
+        },
+        {
+          "candidate": "`topics#unsubscribe` toggles the notification level instead of idempotently setting it to muted, which can re-subscribe users or flip state due to email link prefetching"
+        },
+        {
+          "candidate": "`topics#unsubscribe` has excessive ABC complexity (RuboCop `Metrics/AbcSize` 31.83/23)"
+        },
+        {
+          "candidate": "Duplicate respond instructions are rendered in `app/views/email/notification.html.erb` when `context_posts` are present"
+        },
+        {
+          "candidate": "Header class in `app/views/email/notification.html.erb` is `'.previous-discussion'` with a leading dot, preventing CSS targeting; it should be `previous-discussion`"
+        },
+        {
+          "candidate": "The unsubscribe action is state-changing but is exposed via GET routes in `config/routes.rb`; use POST/PUT or require a signed token"
+        },
+        {
+          "candidate": "The List-Unsubscribe header spec only checks header presence and does not assert that the provided `unsubscribe_url` value is used"
+        }
+      ],
+      "false_negatives": [],
+      "errors": [],
+      "total_candidates": 9,
+      "total_golden": 2,
+      "tp": 2,
+      "fp": 7,
+      "fn": 0,
+      "errors_count": 0,
+      "precision": 0.2222222222222222,
       "recall": 1.0,
       "tool": "coderabbit"
     }
