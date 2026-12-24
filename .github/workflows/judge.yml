@@ -13,6 +13,8 @@ jobs:
   judge:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     timeout-minutes: 180
     environment: benchmark-judge
     strategy:
@@ -50,22 +52,14 @@ jobs:
         working-directory: upstream/offline
         run: uv sync --frozen --python 3.14
       - name: Initialize selected checkpoint
+        id: checkpoint
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p upstream/offline/results/deepseek-flash
           cp resumable_judge.py upstream/offline/
-          if [ -f "seed/$TOOL/checkpoint.json" ]; then
-            python3 - <<'PYTHON_SEED'
-          import json, os, pathlib
-          tool=os.environ['TOOL']; bundle=json.loads(pathlib.Path(f'seed/{tool}/checkpoint.json').read_text())
-          out=pathlib.Path('upstream/offline/results/deepseek-flash')
-          allowed={'candidates.json','dedup_groups.json','evaluations.json','deferred-cases.json',f'fingerprints-{tool}.json',f'pair-checkpoints-{tool}.jsonl'}
-          assert set(bundle)<=allowed
-          for name,value in bundle.items():
-              (out/name).write_text(value if name.endswith('.jsonl') else json.dumps(value,indent=2))
-          PYTHON_SEED
-          fi
+          python3 checkpoint_refs.py restore --tool "$TOOL" \
+            --output upstream/offline/results/deepseek-flash --state "$RUNNER_TEMP/martian-checkpoint-$TOOL"
           if [ "$TOOL" = promplate ]; then
             test -f promplate-benchmark-data.json
             cp promplate-benchmark-data.json upstream/offline/results/benchmark_data.json
@@ -81,18 +75,12 @@ jobs:
           test -n "$MARTIAN_API_KEY"
           .venv/bin/python resumable_judge.py --tool "$TOOL" --concurrency 5
       - name: Save public benchmark checkpoints
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: checkpoint-${{ matrix.tool }}-${{ github.run_id }}-${{ github.run_attempt }}
-          retention-days: 7
-          if-no-files-found: warn
-          path: |
-            upstream/offline/results/deepseek-flash/candidates.json
-            upstream/offline/results/deepseek-flash/dedup_groups.json
-            upstream/offline/results/deepseek-flash/evaluations.json
-            upstream/offline/results/deepseek-flash/pair-checkpoints-*.jsonl
-            upstream/offline/results/deepseek-flash/fingerprints-*.json
-            upstream/offline/results/deepseek-flash/deferred-cases.json
-            upstream/offline/results/deepseek-flash/coverage.json
-
+        if: always() && steps.checkpoint.outcome == 'success'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git --hostname github.com
+          python3 checkpoint_refs.py save --tool "$TOOL" \
+            --output upstream/offline/results/deepseek-flash --state "$RUNNER_TEMP/martian-checkpoint-$TOOL"
