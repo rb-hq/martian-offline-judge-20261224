@@ -1,0 +1,634 @@
+{
+  "https://github.com/keycloak/keycloak/pull/37429": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/37634": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/38446": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/36882": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/36880": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/37038": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ]
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/33832": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/40940": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/keycloak-greptile/pull/1": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3
+      ]
+    ]
+  },
+  "https://github.com/getsentry/sentry/pull/93824": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ]
+    ]
+  },
+  "https://github.com/getsentry/sentry/pull/77754": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "https://github.com/getsentry/sentry/pull/95633": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/3": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/2": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/103633": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/90939": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "https://github.com/getsentry/sentry/pull/67876": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ]
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/94942": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/90045": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ]
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/80329": {
+    "cubic-v2": [
+      [
+        0,
+        1
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/107534": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/9": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/76186": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/79265": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ]
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/106778": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/10": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/3": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/7": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/8": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/5": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/1": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/2": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/22532": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/6": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/4": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ]
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/11059": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/14943": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/8330": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/22345": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/7232": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ]
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/10967": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/10600": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/14740": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ]
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/8087": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        8
+      ],
+      [
+        9
+      ],
+      [
+        10
+      ],
+      [
+        11
+      ]
+    ]
+  }
+}
