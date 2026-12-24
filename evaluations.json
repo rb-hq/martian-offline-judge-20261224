@@ -12,10 +12,10 @@
           "reasoning": "Both the golden comment and the candidate issue identify the same bug: Italian text incorrectly appears in the Lithuanian locale file (messages_lt.properties) instead of Lithuanian. The candidate provides more specific key names (totpStep1, loginTotpStep1), which is additional detail for the same underlying issue."
         },
         {
-          "golden_comment": "The totpStep1 value uses Traditional Chinese terms in the Simplified Chinese file (zh_CN), which is likely incorrect for this locale. Please verify the locale‑appropriate translation.",
+          "golden_comment": "The totpStep1 value uses Traditional Chinese terms in the Simplified Chinese file (zh_CN), which is likely incorrect for this locale. Please verify the locale\u2011appropriate translation.",
           "severity": "Medium",
           "category": "doc_defect",
-          "matched_candidate": "The Simplified Chinese messages_zh_CN.properties key totpStep1 uses Traditional Chinese characters (手機, 應用程式) instead of Simplified Chinese (手机, 应用程序), displaying incorrect character variants to Mainland China users.",
+          "matched_candidate": "The Simplified Chinese messages_zh_CN.properties key totpStep1 uses Traditional Chinese characters (\u624b\u6a5f, \u61c9\u7528\u7a0b\u5f0f) instead of Simplified Chinese (\u624b\u673a, \u5e94\u7528\u7a0b\u5e8f), displaying incorrect character variants to Mainland China users.",
           "confidence": 0.99,
           "reasoning": "Both identify that the totpStep1 value in the zh_CN properties file contains Traditional Chinese characters instead of Simplified Chinese, indicating a locale-inappropriate translation. The candidate provides specific examples of the same issue."
         }
@@ -63,7 +63,7 @@
           "reasoning": "Both identify the same bug in the AccessTokenContext constructor: duplicate validation of grantType instead of rawTokenId, permitting null rawTokenId. The candidate adds a consequence, which is consistent."
         },
         {
-          "golden_comment": "In isAccessTokenId, the substring for the grant shortcut and the equality check look inverted: the grant shortcut occupies indices 4–5 (substring(4,6)), and a match should return true (combined with UUID check), not false.",
+          "golden_comment": "In isAccessTokenId, the substring for the grant shortcut and the equality check look inverted: the grant shortcut occupies indices 4\u20135 (substring(4,6)), and a match should return true (combined with UUID check), not false.",
           "severity": "High",
           "category": "bug",
           "matched_candidate": "isAccessTokenId matcher uses substring(3, 5) instead of substring(4, 6), extracting the wrong characters for the grant type shortcut",
@@ -309,7 +309,7 @@
       "skipped": false,
       "true_positives": [
         {
-          "golden_comment": "The reader thread isn’t waited for; flipping deletedAll to true and asserting immediately can race and miss exceptions added just after the flag change, making this test flaky.",
+          "golden_comment": "The reader thread isn\u2019t waited for; flipping deletedAll to true and asserting immediately can race and miss exceptions added just after the flag change, making this test flaky.",
           "severity": "Medium",
           "category": "concurrency",
           "matched_candidate": "Test `createMultiDeleteMultiReadMulti` has a race condition: it asserts `caughtExceptions` is empty immediately after setting `deletedAll.set(true)` without waiting for the reader thread to terminate, so exceptions thrown after the assertion runs will go undetected",
@@ -393,7 +393,7 @@
       "false_positives": [],
       "false_negatives": [
         {
-          "golden_comment": "In the SpanFlusher flush loop, metric tags inconsistently use 'shard' (e.g., in spans.buffer.flusher.produce and spans.buffer.segment_size_bytes) and 'shards' (in spans.buffer.flusher.wait_produce) for the same shard identifier value. This prevents correct metric aggregation across flush stages — dashboards and alerts filtering by tag 'shard' will miss data tagged as 'shards' and vice versa.",
+          "golden_comment": "In the SpanFlusher flush loop, metric tags inconsistently use 'shard' (e.g., in spans.buffer.flusher.produce and spans.buffer.segment_size_bytes) and 'shards' (in spans.buffer.flusher.wait_produce) for the same shard identifier value. This prevents correct metric aggregation across flush stages \u2014 dashboards and alerts filtering by tag 'shard' will miss data tagged as 'shards' and vice versa.",
           "severity": "Medium",
           "category": "bug"
         },
@@ -408,7 +408,7 @@
           "category": "bug"
         },
         {
-          "golden_comment": "Sleep in test_consumer.py won’t actually wait because time.sleep was monkeypatched above; consider restoring sleep or using a different sync to ensure the flusher has time to process.",
+          "golden_comment": "Sleep in test_consumer.py won\u2019t actually wait because time.sleep was monkeypatched above; consider restoring sleep or using a different sync to ensure the flusher has time to process.",
           "severity": "Medium",
           "category": "test_gap"
         }
@@ -595,7 +595,7 @@
           "category": "doc_defect"
         },
         {
-          "golden_comment": "Wrong value `6` passed for `group_2` occurrence — the data packet specifies `\"group_2\": 10`. Should be `10` to accurately reflect the test scenario, which will ensure the test produces the correct occurrence data.",
+          "golden_comment": "Wrong value `6` passed for `group_2` occurrence \u2014 the data packet specifies `\"group_2\": 10`. Should be `10` to accurately reflect the test scenario, which will ensure the test produces the correct occurrence data.",
           "severity": "Medium",
           "category": "test_gap"
         }
@@ -797,7 +797,7 @@
           "category": "bug"
         },
         {
-          "golden_comment": "Using Python’s built-in hash() to build cache keys is non-deterministic across processes (hash randomization), so keys won’t match across workers and invalidate_upsampling_cache may fail to delete them. Use a deterministic serialization of project_ids for the cache key.",
+          "golden_comment": "Using Python\u2019s built-in hash() to build cache keys is non-deterministic across processes (hash randomization), so keys won\u2019t match across workers and invalidate_upsampling_cache may fail to delete them. Use a deterministic serialization of project_ids for the cache key.",
           "severity": "Low",
           "category": "data"
         },
@@ -947,7 +947,7 @@
           "golden_comment": "The enableSqlExpressions function has flawed logic that always returns false, effectively disabling SQL expressions unconditionally:",
           "severity": "Critical",
           "category": "bug",
-          "matched_candidate": "`enableSqlExpressions` function always returns `false` regardless of the feature flag state; the `enabled` variable is set to the negation of `IsEnabledGlobally`, and both the `if enabled` branch and fallthrough return `false`, making the feature flag check dead code (or the logic inverted) — it should return `h.features.IsEnabledGlobally(featuremgmt.FlagSqlExpressions)` directly if the flag is meant to be respected",
+          "matched_candidate": "`enableSqlExpressions` function always returns `false` regardless of the feature flag state; the `enabled` variable is set to the negation of `IsEnabledGlobally`, and both the `if enabled` branch and fallthrough return `false`, making the feature flag check dead code (or the logic inverted) \u2014 it should return `h.features.IsEnabledGlobally(featuremgmt.FlagSqlExpressions)` directly if the flag is meant to be respected",
           "confidence": 0.98,
           "reasoning": "Both the golden comment and candidate issue identify the same core bug: the `enableSqlExpressions` function always returns false due to flawed logic, unconditionally disabling SQL expressions regardless of the feature flag. The candidate adds detail about the `enabled` variable and dead code, but it points to the exact same underlying defect."
         }
@@ -1028,7 +1028,7 @@
       ],
       "false_positives": [
         {
-          "candidate": "`deleteByIDs` builds the ID list string with repeated `fmt.Sprintf(\"%s, %d\", values, v)` concatenation in a loop, causing O(n²) string allocations; use `bytes.Buffer` like elsewhere in the file for O(n) behavior."
+          "candidate": "`deleteByIDs` builds the ID list string with repeated `fmt.Sprintf(\"%s, %d\", values, v)` concatenation in a loop, causing O(n\u00b2) string allocations; use `bytes.Buffer` like elsewhere in the file for O(n) behavior."
         }
       ],
       "false_negatives": [],
@@ -1139,7 +1139,7 @@
       "true_positives": [],
       "false_positives": [
         {
-          "candidate": "When shard splitting is used with ad-hoc filters, applyTemplateVariables is called twice on the same queries—first in runShardSplitQuery, then again in runSplitQuery via delegation (line 163). Because subRequest spreads the original request (preserving request.filters), addAdHocFilters applies the filters twice, producing duplicate labels in the final query expression like {job=\"test\", namespace=\"default\", namespace=\"default\"}."
+          "candidate": "When shard splitting is used with ad-hoc filters, applyTemplateVariables is called twice on the same queries\u2014first in runShardSplitQuery, then again in runSplitQuery via delegation (line 163). Because subRequest spreads the original request (preserving request.filters), addAdHocFilters applies the filters twice, producing duplicate labels in the final query expression like {job=\"test\", namespace=\"default\", namespace=\"default\"}."
         }
       ],
       "false_negatives": [
@@ -1305,7 +1305,7 @@
           "reasoning": "The candidate identifies the same nil-check omission in Admin::EmbeddableHostsController's update and destroy actions, noting it can cause NoMethodError for invalid IDs. This is semantically identical to the golden comment."
         },
         {
-          "golden_comment": "record_for_host compares lower(host) = ? but does not normalize the parameter’s case, so mixed‑case referer hosts may fail to match even though comparison intends to be case‑insensitive.",
+          "golden_comment": "record_for_host compares lower(host) = ? but does not normalize the parameter\u2019s case, so mixed\u2011case referer hosts may fail to match even though comparison intends to be case\u2011insensitive.",
           "severity": "Medium",
           "category": "bug",
           "matched_candidate": "The record_for_host query lowercases the database host column but not the input host parameter, so mixed-case referer hosts fail to match.",
@@ -1339,7 +1339,7 @@
       ],
       "false_negatives": [
         {
-          "golden_comment": "Because this migration inserts embeddable_hosts rows with raw SQL, any existing embeddable_hosts values that include http:// or /https:// or path segments won’t go through the EmbeddableHost model’s normalization, so the new host lookup (which compares only the bare host) may fail for migrated data. Consider ensuring that migrated hosts are normalized to the same format as newly created EmbeddableHost records so existing embedding configurations keep working.",
+          "golden_comment": "Because this migration inserts embeddable_hosts rows with raw SQL, any existing embeddable_hosts values that include http:// or /https:// or path segments won\u2019t go through the EmbeddableHost model\u2019s normalization, so the new host lookup (which compares only the bare host) may fail for migrated data. Consider ensuring that migrated hosts are normalized to the same format as newly created EmbeddableHost records so existing embedding configurations keep working.",
           "severity": "High",
           "category": "data"
         },
@@ -1387,7 +1387,7 @@
           "category": "bug",
           "matched_candidate": "In app/assets/stylesheets/desktop/topic-post.scss, the `.topic-meta-data h5 a` light theme value in `dark-light-choose` changed from `scale-color($primary, $lightness: 30%)` to `70%`, unintentionally making the light theme appearance much lighter instead of only adding dark theme support.",
           "confidence": 0.7,
-          "reasoning": "Both the golden comment and the candidate point to the same code location (`topic-post.scss`, `.topic-meta-data h5 a` within `dark-light-choose`) and the same core problem: the `$lightness` value for the light theme was changed between 30% and 70%, producing the wrong text appearance. The candidate describes the direction of the change inversely (30% → 70% instead of 70% → 30%), which is a factual error in the description, but the underlying flagged bug—the incorrect lightness value for the light theme—is the same."
+          "reasoning": "Both the golden comment and the candidate point to the same code location (`topic-post.scss`, `.topic-meta-data h5 a` within `dark-light-choose`) and the same core problem: the `$lightness` value for the light theme was changed between 30% and 70%, producing the wrong text appearance. The candidate describes the direction of the change inversely (30% \u2192 70% instead of 70% \u2192 30%), which is a factual error in the description, but the underlying flagged bug\u2014the incorrect lightness value for the light theme\u2014is the same."
         },
         {
           "golden_comment": "The light theme color for `.topic-meta-data h5 a` was changed from `scale-color($primary, $lightness: 30%)` to `scale-color($primary, $lightness: 70%)`, which may unintentionally reduce contrast and affect readability. This change should be reviewed to ensure it aligns with design intentions.",
@@ -1876,7 +1876,7 @@
           "reasoning": "The candidate identifies the same core bug: in the credential-sync-enabled path, the refresh helper returns a raw fetch Response while callers such as Google Calendar and HubSpot expect integration-specific token objects, leading to runtime failures. Different wording and extra listed callers do not change the match."
         },
         {
-          "golden_comment": "When the sync endpoint path is used, res is a fetch Response and has no .data; res?.data will be undefined and token.access_token will throw at runtime. This relies on a consistent return shape from refreshOAuthTokens, which isn’t guaranteed currently.",
+          "golden_comment": "When the sync endpoint path is used, res is a fetch Response and has no .data; res?.data will be undefined and token.access_token will throw at runtime. This relies on a consistent return shape from refreshOAuthTokens, which isn\u2019t guaranteed currently.",
           "severity": "High",
           "category": "bug",
           "matched_candidate": "When credential sync is enabled, refreshOAuthTokens returns a raw fetch Response, but Google Calendar, HubSpot, Zoho Bigin, and Zoho CRM expect different response shapes, causing runtime failures",
@@ -2106,7 +2106,7 @@
           "category": "bug",
           "matched_candidate": "Missing optional chaining on `mainHostDestinationCalendar?.integration` in `packages/core/EventManager.ts#L118-L119`: when `evt.destinationCalendar` is null/undefined/empty, accessing `.integration` throws a `TypeError`.",
           "confidence": 0.8,
-          "reasoning": "Both comments identify the same root issue: `mainHostDestinationCalendar` becomes undefined when `evt.destinationCalendar` is null, undefined, or an empty array, leading to a TypeError when accessing `.integration` (or during destructuring). The golden comment points at the destructuring in createEvent/updateEvent, while the candidate points at the subsequent `mainHostDestinationCalendar?.integration` access in EventManager.ts — same underlying bug, different framing/location detail."
+          "reasoning": "Both comments identify the same root issue: `mainHostDestinationCalendar` becomes undefined when `evt.destinationCalendar` is null, undefined, or an empty array, leading to a TypeError when accessing `.integration` (or during destructuring). The golden comment points at the destructuring in createEvent/updateEvent, while the candidate points at the subsequent `mainHostDestinationCalendar?.integration` access in EventManager.ts \u2014 same underlying bug, different framing/location detail."
         },
         {
           "golden_comment": "Logic error: when externalCalendarId is provided, you're searching for a calendar where externalId === externalCalendarId, but this will always fail since you're looking for a calendar that matches itself. Should likely find by credentialId or use different logic.",
@@ -2143,7 +2143,7 @@
           "category": "style"
         },
         {
-          "golden_comment": "The Calendar interface now requires createEvent(event, credentialId), but some implementations (e.g., Lark/Office365) still declare createEvent(event) only—this breaks the interface contract (also applies to other locations in the PR).",
+          "golden_comment": "The Calendar interface now requires createEvent(event, credentialId), but some implementations (e.g., Lark/Office365) still declare createEvent(event) only\u2014this breaks the interface contract (also applies to other locations in the PR).",
           "severity": "Low",
           "category": "api"
         },
@@ -2195,6 +2195,82 @@
       "errors_count": 0,
       "precision": 0.5,
       "recall": 0.5,
+      "tool": "bugbot"
+    }
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/4": {
+    "bugbot": {
+      "skipped": false,
+      "true_positives": [
+        {
+          "golden_comment": "The current origin validation using indexOf is insufficient and can be bypassed. An attacker could use a malicious domain like evil-discourseUrl.com to pass this check.",
+          "severity": "Medium",
+          "category": "security",
+          "matched_candidate": "postMessage origin check uses `discourseUrl.indexOf(e.origin) === -1`, a weak substring check that lets attacker domains that are prefixes (e.g. \"example.co\" for \"example.com\") pass validation",
+          "confidence": 0.95,
+          "reasoning": "Both comments identify the same core bug: the postMessage origin validation uses an indexOf substring check on discourseUrl, which is insufficient and can be bypassed by crafted domains. The examples differ slightly (golden uses evil-discourseUrl.com; candidate uses a prefix domain like example.co for example.com), but they describe the same weak-validation vulnerability."
+        },
+        {
+          "golden_comment": "Calling `i.content.scrub` assumes that `i.content` is always populated. However, many RSS feeds do not provide a `content` field, leading to a potential nil pointer exception when `i.content` is nil. A fallback to `description` should be implemented to prevent crashes.",
+          "severity": "High",
+          "category": "bug",
+          "matched_candidate": "`i.content.scrub` is called assuming every RSS item has a `content` field; feeds using `description` or with neither field yield nil, raising `NoMethodError` and crashing feed polling",
+          "confidence": 0.95,
+          "reasoning": "Both identify that calling `i.content.scrub` assumes `i.content` is populated and will fail when nil (e.g., feeds using `description` or no content field), causing a crash. Candidate explicitly mentions nil content raising an error, matching the golden's nil pointer concern."
+        }
+      ],
+      "false_positives": [
+        {
+          "candidate": "`feed_key` method in app/jobs/scheduled/poll_feed.rb is defined but never called anywhere \u2014 dead code (Redis key is generated but unused)"
+        },
+        {
+          "candidate": "`i.title` is passed directly to `TopicEmbed.import` without nil check; RSS/ATOM items without titles produce nil titles in PostCreator, causing errors or display issues"
+        },
+        {
+          "candidate": "`embed.post` is assigned to `post` without checking if the embedded post was deleted (returns nil); `PostRevisor.new(post).revise!` then crashes with NoMethodError on nil"
+        }
+      ],
+      "false_negatives": [
+        {
+          "golden_comment": "The PollFeed job calls open(SiteSetting.feed_polling_url) without validating the URL, allowing an attacker who controls the feed_polling_url site setting to make the server fetch arbitrary internal or external URLs.",
+          "severity": "Critical",
+          "category": "security"
+        },
+        {
+          "golden_comment": "postMessage targetOrigin should be the origin (scheme+host+port), not the full referrer URL; using the full URL will cause the message to be dropped and prevent resizing.",
+          "severity": "Medium",
+          "category": "security"
+        },
+        {
+          "golden_comment": "The code sets X-Frame-Options: ALLOWALL which completely disables clickjacking protection. The referer validation can be bypassed (referer headers are easily spoofed), and the fallback to empty string for nil referer masks validation failures.",
+          "severity": "Medium",
+          "category": "security"
+        },
+        {
+          "golden_comment": "The TopicEmbed.import method is susceptible to a NoMethodError if the contents parameter is nil when attempting to append a string, and an XSS vulnerability due to unescaped url interpolation in the generated HTML.",
+          "severity": "Medium",
+          "category": "bug"
+        },
+        {
+          "golden_comment": "The ERB block closes with end if, which is invalid Ruby/ERB and will raise at render; it should just be end to close the if block.",
+          "severity": "Medium",
+          "category": "bug"
+        },
+        {
+          "golden_comment": "An unescaped request header (request.referer) is interpolated into JavaScript without proper escaping, which can lead to XSS vulnerabilities if the referer contains malicious content. This issue can allow attackers to execute arbitrary scripts in the context of the application.",
+          "severity": "Critical",
+          "category": "security"
+        }
+      ],
+      "errors": [],
+      "total_candidates": 5,
+      "total_golden": 8,
+      "tp": 2,
+      "fp": 3,
+      "fn": 6,
+      "errors_count": 0,
+      "precision": 0.4,
+      "recall": 0.25,
       "tool": "bugbot"
     }
   }

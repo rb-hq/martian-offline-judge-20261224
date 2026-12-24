@@ -1,0 +1,7 @@
+{
+  "tool": "bugbot",
+  "expected": 50,
+  "valid": 50,
+  "deferred": [],
+  "complete": true
+}
