@@ -55,8 +55,16 @@ jobs:
           set -euo pipefail
           mkdir -p upstream/offline/results/deepseek-flash
           cp resumable_judge.py upstream/offline/
-          if [ -d "seed/$TOOL" ]; then
-            cp "seed/$TOOL/"* upstream/offline/results/deepseek-flash/
+          if [ -f "seed/$TOOL/checkpoint.json" ]; then
+            python3 - <<'PYTHON_SEED'
+          import json, os, pathlib
+          tool=os.environ['TOOL']; bundle=json.loads(pathlib.Path(f'seed/{tool}/checkpoint.json').read_text())
+          out=pathlib.Path('upstream/offline/results/deepseek-flash')
+          allowed={'candidates.json','dedup_groups.json','evaluations.json','deferred-cases.json',f'fingerprints-{tool}.json',f'pair-checkpoints-{tool}.jsonl'}
+          assert set(bundle)<=allowed
+          for name,value in bundle.items():
+              (out/name).write_text(value if name.endswith('.jsonl') else json.dumps(value,indent=2))
+          PYTHON_SEED
           fi
           if [ "$TOOL" = promplate ]; then
             test -f promplate-benchmark-data.json
@@ -85,4 +93,6 @@ jobs:
             upstream/offline/results/deepseek-flash/evaluations.json
             upstream/offline/results/deepseek-flash/pair-checkpoints-*.jsonl
             upstream/offline/results/deepseek-flash/fingerprints-*.json
+            upstream/offline/results/deepseek-flash/deferred-cases.json
+            upstream/offline/results/deepseek-flash/coverage.json
 
