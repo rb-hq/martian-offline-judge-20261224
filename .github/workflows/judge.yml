@@ -1,0 +1,88 @@
+name: Martian offline Judge
+run-name: 'Judge ${{ inputs.tools }}'
+on:
+  workflow_dispatch:
+    inputs:
+      tools:
+        description: JSON array of approved benchmark tool IDs
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  judge:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    environment: benchmark-judge
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        tool: ${{ fromJSON(inputs.tools) }}
+    concurrency:
+      group: judge-${{ matrix.tool }}
+      cancel-in-progress: false
+    env:
+      TOOL: ${{ matrix.tool }}
+      MARTIAN_MODEL: deepseek-flash
+      MARTIAN_BASE_URL: https://api.promplate.dev/v1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Validate tool scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$TOOL" in
+            gitar-v2|cubic-v2|coderabbit|bugbot|copilot-v2|greptile-v4-1|promplate) ;;
+            *) echo "Unexpected benchmark tool"; exit 1 ;;
+          esac
+      - uses: actions/checkout@v7
+        with:
+          repository: withmartian/code-review-benchmark
+          ref: 2fe7cc4fb993801774b1d39ab7066be6105692b7
+          path: upstream
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+      - name: Install exact upstream dependencies
+        working-directory: upstream/offline
+        run: uv sync --frozen --python 3.14
+      - name: Initialize selected checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p upstream/offline/results/deepseek-flash
+          cp resumable_judge.py upstream/offline/
+          if [ -d "seed/$TOOL" ]; then
+            cp "seed/$TOOL/"* upstream/offline/results/deepseek-flash/
+          fi
+          if [ "$TOOL" = promplate ]; then
+            test -f promplate-benchmark-data.json
+            cp promplate-benchmark-data.json upstream/offline/results/benchmark_data.json
+          fi
+      - name: Score selected tool with exact official prompts
+        working-directory: upstream/offline
+        shell: bash
+        env:
+          MARTIAN_API_KEY: ${{ secrets.MARTIAN_API_KEY }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          set -euo pipefail
+          test -n "$MARTIAN_API_KEY"
+          .venv/bin/python resumable_judge.py --tool "$TOOL" --concurrency 5
+      - name: Save public benchmark checkpoints
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: checkpoint-${{ matrix.tool }}-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            upstream/offline/results/deepseek-flash/candidates.json
+            upstream/offline/results/deepseek-flash/dedup_groups.json
+            upstream/offline/results/deepseek-flash/evaluations.json
+            upstream/offline/results/deepseek-flash/pair-checkpoints-*.jsonl
+            upstream/offline/results/deepseek-flash/fingerprints-*.json
+
