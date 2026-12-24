@@ -8,7 +8,7 @@ import re
 import subprocess
 import tempfile
 
-TOOLS = {"gitar-v2", "cubic-v2", "coderabbit", "bugbot", "copilot-v2", "greptile-v4-1", "promplate"}
+TOOLS = {"gitar-v2", "cubic-v2", "coderabbit", "bugbot", "copilot-v2", "greptile-v4-1", "promplate", "raw-codex", "claude-code"}
 SHA = re.compile(r"[0-9a-f]{40}")
 
 

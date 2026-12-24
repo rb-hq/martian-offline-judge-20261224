@@ -38,7 +38,7 @@ jobs:
         run: |
           set -euo pipefail
           case "$TOOL" in
-            gitar-v2|cubic-v2|coderabbit|bugbot|copilot-v2|greptile-v4-1|promplate) ;;
+            gitar-v2|cubic-v2|coderabbit|bugbot|copilot-v2|greptile-v4-1|promplate|raw-codex|claude-code) ;;
             *) echo "Unexpected benchmark tool"; exit 1 ;;
           esac
       - uses: actions/checkout@v7
@@ -60,10 +60,12 @@ jobs:
           cp resumable_judge.py upstream/offline/
           python3 checkpoint_refs.py restore --tool "$TOOL" \
             --output upstream/offline/results/deepseek-flash --state "$RUNNER_TEMP/martian-checkpoint-$TOOL"
-          if [ "$TOOL" = promplate ]; then
-            test -f promplate-benchmark-data.json
-            cp promplate-benchmark-data.json upstream/offline/results/benchmark_data.json
-          fi
+          case "$TOOL" in
+            promplate|raw-codex|claude-code)
+              test -f "$TOOL-benchmark-data.json"
+              cp "$TOOL-benchmark-data.json" upstream/offline/results/benchmark_data.json
+              ;;
+          esac
       - name: Score selected tool with exact official prompts
         working-directory: upstream/offline
         shell: bash
