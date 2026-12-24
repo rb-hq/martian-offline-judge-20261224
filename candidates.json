@@ -1,0 +1,1199 @@
+{
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/10": {
+    "promplate": [
+      {
+        "text": "The embedding migration assumes `execute(...)[0]` returns a row, but `embed_category` is optional and its default exists only in memory; on fresh installs or when the stored value doesn't exactly match a category name, the query returns an empty PGResult and `[0]['id']` raises `NoMethodError`, aborting the migration before the fallback runs. Read the first row defensively and fall back to uncategorized.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Legacy host values are inserted verbatim, but `EmbeddableHost.record_for_host` compares `URI(url).host` against the stored value. Pre-upgrade entries containing schemes or paths such as `http://example.com` or `https://example.com` stop matching, disabling comment embedding and host category selection. Normalize and escape entries through the model/URI rather than raw SQL.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/3": {
+    "promplate": [
+      {
+        "text": "Blocked-email lookup is case-sensitive, so capitalization variants (e.g. blocked@EXAMPLE.COM vs blocked@example.com) bypass the blocklist, create the account, and enqueue the signup email",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "BlockedEmail creation and user assignment store raw addresses without normalization, inconsistent with Email.downcase normalization used at login",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Validation double-counts match attempts, making the new match statistics inaccurate",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Concurrent updates to match statistics can overwrite each other (race condition)",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Spec does not cover a case-variant blocked address",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/1": {
+    "promplate": [
+      {
+        "text": "The second `OptimizedImage.downsize` definition replaces the earlier `(from, to, max_width, max_height, opts={})` version because Ruby does not overload methods; `Jobs::ResizeEmoji#execute` still calls `OptimizedImage.downsize(path, path, 100, 100, opts)`, causing `ArgumentError` for every custom-emoji resize and leaving the emoji at its original size.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "After `ImageOptim#optimize_image!` atomically renames a new file over `tempfile.path`, the open `Tempfile` still points to the old inode, so `tempfile.size` becomes stale; the resize loop can run five times and pass an oversized stale size to `Upload.create_for`, causing `UploadValidator` to reject images whose on-disk file is already under the limit. Use `File.size(tempfile.path)` for the loop and upload size.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Normal multipart GIF uploads use Rack 1.5.5's extensionless `RackMultipart` tempfile, so `OptimizedImage.optimize` misses its `.GIF` suffix check and runs `convert from[0]`, silently flattening animated GIFs to the first frame. Detect GIFs by content rather than filename extension.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "For API-URL GIF uploads, the animated branch passes `--resize-fit 80%` to gifsicle, which requires `WxH` and rejects percentages, so all five resize attempts fail and the oversized GIF is later rejected. Pass gifsicle a valid scale or pixel geometry.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/2": {
+    "promplate": [
+      {
+        "text": "GET unsubscribe routes perform a persistent notification-state change without CSRF verification, allowing a third-party page to mute or downgrade a known topic for a logged-in user without interaction",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The controller accepts `/t/:id/unsubscribe.json`, which skips the slug requirement",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Unsubscribe handler assumes a `topic_users` row exists; for mentioned users with no row, `find_by` returns nil and accessing `notification_level` raises a 500 instead of unsubscribing",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Downgrading watching or tracking to regular does not stop notifications: regular still receives replies and mentions, and PM recipients remain notified at regular even though the PM notification UI excludes that level; target muted for this action, at least for private messages",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Saving the row directly bypasses `TopicUser.change`, leaving `notifications_reason_id` unchanged and publishing no MessageBus update; auto-tracked topics with a nil reason can be promoted back to tracking by `update_last_read`, undoing the unsubscribe",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/4": {
+    "promplate": [
+      {
+        "text": "`<%- end if %>` compiles to invalid Ruby after the `if/else`, raising `SyntaxError` whenever an existing embed renders the template; change it to `end`.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`embed.css.scss` is not included in `config.assets.precompile` while production sets `config.assets.compile = false`, so precompiled builds omit the stylesheet referenced by `/embed/best`.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`embed.js` is not included in `config.assets.precompile` and is not exposed at a stable public URL, so external pages have no servable widget script in production.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "SimpleRSS 1.3.1 exposes standard RSS bodies as `description` or `content_encoded`; for RSS 2.0 items `i.content` is nil, so `.scrub` raises `NoMethodError` on the first item and aborts the non-retried poll. Select from available body fields and skip entries without content.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Feed HTML is saved with `cook_method: raw_html` without sanitization, and `Post#cook` plus the topic and embed views render `cooked` raw, allowing feed markup such as `<img src=x onerror=...>` to execute under the Discourse origin. Sanitize allowed tags, attributes, and URL schemes before saving.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The import path mishandles creator failures.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The import path mishandles stale or deleted posts.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The import path has incorrect transaction boundaries.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/6": {
+    "promplate": [
+      {
+        "text": "`website_name` is derived from `website` but is neither in `untrusted_attributes` nor guarded by `scope.restrict_user_fields?`, so anonymous `/users/<username>.json` requests expose TL0 users' otherwise-hidden website host/path and the updated template renders it.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/9": {
+    "promplate": [
+      {
+        "text": "Background workers are not covered by fallback locale loading: app/jobs/base.rb switches I18n.locale directly, but the accelerator only loads the current locale, so Sidekiq jobs on non-English sites requesting missing site-locale keys never load the :en fallback and render \"translation missing\". Fallback locales should be loaded during job locale setup or whenever fallback selection runs.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The I18n translation cache key includes only the key, current locale, and backend ID, not the site-specific fallback chain. Because SiteSetting.default_locale is mutable and multisite databases may share a process, cached fallbacks from a previous default locale or site can be reused even when the expected fallback language has changed. Include the resolved fallback chain or site in the cache key, or clear the I18n cache when the default locale or database changes.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/5": {
+    "promplate": [
+      {
+        "text": "In application/_header.html.erb, .title and .panel are wrapped in .row, but only .contents is made a flex container; on no_ember pages and the <noscript> fallback, .panel is not a flex item, so order and margin-left:auto have no effect. After removing float:right, the login/icon panel no longer right-aligns and stacks below the title on mobile, overflowing the fixed 60px header. Preserve a float fallback or make the static markup and .row participate in the flex layout.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Making .small-action a flex container leaves .small-action-desc at the default flex: 0 1 auto, so it shrink-wraps instead of filling the row as the previous block child did. Short notices now end at text width with the float:right edit/delete buttons beside the text rather than at the row's right edge, and longer/custom messages are confined to a narrower box. Give the description flex: 1 or an explicit full-row width.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The new mixins omit Firefox alignment prefixes for the legacy flex path they emit.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/7": {
+    "promplate": [
+      {
+        "text": "`.embedded-posts .topic-meta-data h5 a` uses the wrong foreground scaling direction, making author links lighter and lower-contrast in both themes; preserve 30% for light mode and use 70% on `$secondary`.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The flag-message counter uses `(30%, 70%)` instead of the desktop `(70%, 30%)`, making it darker in light mode and brighter than intended in dark mode; preserve 70% and use 30% on `$secondary`.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`.topic-map h3` uses `(50%, 50%)` instead of the desktop `(20%, 80%)` treatment, causing mobile topic-map headings to lose contrast in both themes; preserve 20% and use 80% on `$secondary`.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`.group-member-info .name` uses 50% in both branches instead of 30%/70%, reducing contrast in both themes and making the name indistinguishable from the adjacent 50% `.title`; preserve 30% and use 70% on `$secondary`.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Category-list unread counts remain on the unmigrated foreground color path.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/8": {
+    "promplate": [
+      {
+        "text": "Public members page calls findMembers() once and has no pagination or load-more controls, so the new 50-member default silently hides members after 50 for non-automatic groups while /counts still reports the full total.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "group.add blindly inserts a group_users through record, so adding an existing member violates the unique index on (group_id, user_id) and raises RecordNotUnique, returning 500.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Batch membership adds are not transactional because each add commits separately, so a request such as new,existing can partially persist before failing.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "group.users.delete(user_id) bulk-deletes group_users instead of destroying join records, bypassing the belongs_to counter-cache callback and leaving groups.user_count stale.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "group.users.delete(user_id) skips primary-group cleanup, so a removed member whose primary group is this group keeps primary_group_id set.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Admin pagination boundary handling has a lower-impact defect.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The legacy PATCH path is silently broken.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/keycloak-greptile/pull/1": {
+    "promplate": [
+      {
+        "text": "`UsernameForm` calls `isConditionalPasskeysEnabled()` with no arguments, but `UsernamePasswordForm` now only declares `isConditionalPasskeysEnabled(UserModel)`, causing the `services` module to fail compilation and block the build and tests.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The `&& user != null` guard makes `isConditionalPasskeysEnabled(context.getUser())` return false during ordinary initial login when `context.getUser()` is intentionally `null`; both callers skip `fillContextForm`, so the login page omits `enableWebAuthnConditionalUI`, `#webauth`, and `autocomplete=\"username webauthn\"`, breaking passkey autofill and the manual passkey button until a user is already selected.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/1": {
+    "promplate": [
+      {
+        "text": "`RpcUserOrganizationContext.member` is `None` for organization-scoped token authentication (e.g. `OrgAuthTokenAuthentication`), which returns an authorized `AnonymousUser` via `from_rpc_auth`; because the expression is evaluated on every GET regardless of `optimized_pagination`, token-based audit-log reads raise `AttributeError` and return 500. Access should be derived from `request.access` or `member` guarded.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The paginator applies numeric `math.floor`/`math.ceil` to `item.datetime`, which is a `datetime` because the endpoint orders by `-datetime`. On the first non-empty page, `build_cursor` calls `get_item_key` with an initial cursor value of zero, causing `math.floor(datetime)` to raise `TypeError` and every `optimized_pagination=true` request to return 500. It needs `DateTimePaginator`'s key and cursor conversion.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The PR conflicts with `case-041-base` in `organization_auditlogs.py`; the conflict resolution must preserve the base branch's `start`/`end` date-range filtering.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/2": {
+    "promplate": [
+      {
+        "text": "`organization_context.member` is optional and is `None` for anonymous organization API-key/auth-token requests; the unconditional dereference runs even when `optimized_pagination` is absent, causing `AttributeError` and HTTP 500 for formerly valid GET requests. Guard the missing member or derive it from `request.access`.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`AuditLogEntry.datetime` is a `DateTimeField`, but the new paginator copies the numeric `Paginator` codec: `build_cursor` calls `get_item_key` and `math.ceil(datetime)` raises `TypeError` (HTTP 500), and `value_from_cursor` returns a raw numeric value that is used to filter a datetime column without reverse conversion. Reuse `DateTimePaginator` or implement both datetime conversions.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "With advanced features enabled, a cursor like `0:-1:0` parses to offset `-1` and reaches `queryset[-1:100]`; Django QuerySets do not support negative indexing, so this raises an uncaught error and returns HTTP 500 instead of reverse-paginating. Reject negative offsets as pagination errors or implement reverse paging without negative QuerySet slices.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Changing `span-buf:s:*` from Redis sets to sorted sets without a new key namespace breaks mixed-version rollouts: new workers get `WRONGTYPE` from `ZADD`/`ZCARD`/`ZUNIONSTORE` on buffers still written by old workers, and old workers cannot consume new buffers. Span ingestion fails until those keys expire. Use a fresh key prefix or an explicit migration that prevents both versions from sharing incompatible values.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/5": {
+    "promplate": [
+      {
+        "text": "Error timestamps are stored in epoch seconds while real recording-segment events use epoch milliseconds (src/sentry/replays/testutils.py:373); get_request_data sorts errors before breadcrumbs and gen_request_data never interleaves them at actual times, giving the Seer prompt incorrect chronology and timestamps. Convert stored error timestamps to milliseconds before sorting and merging.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "ErrorDetectorValidator.create() overrides create() and never persists owner_user_id or owner_team_id, so detector-creation requests with a valid owner return 201 while silently discarding ownership, even though updates through the inherited method persist it. Apply the owner mapping in the error-detector create path.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The enforced allowlist rejects the actual Permissions Policy report type permissions-policy-violation because it contains permissions-policy; these reports now return 422 and are not counted. Include permissions-policy-violation in BROWSER_REPORT_TYPES.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "When use-table-widget-visualization is enabled, every tabular widget renders with columns={[]} and a hard-coded empty dataset instead of result and fields, turning real table widgets blank. Pass the result data, metadata, and columns, or keep the legacy renderer until integration is implemented.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Browser-report validation is overly strict.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Explore environment filtering is lost.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Numeric attribute keys are dropped.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Span-attribute hiding is search-dependent.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Falsy custom-cell overrides are ignored.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/3": {
+    "promplate": [
+      {
+        "text": "sum(sample_weight) ignores rows with NULL sample_weight, so ordinary unsampled errors in allowlisted projects have no weight and a project with two unsampled errors reports count() = 0; use ifNull(sample_weight, 1) to preserve unit weight.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Requiring every selected project to be allowlisted disables upsampling for the whole query once any non-allowlisted project is included, causing sampled errors from allowlisted projects to contribute 1 instead of 1/rate; weighted and unit-weight rows must be supported together.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Top-events requests only transform timeseries_columns, leaving selected_columns/field and orderby as raw count(), so the initial top-N query ranks stored rows instead of weighted counts.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The top-events timeseries query can receive both count() and upsampled_count() as count with the same public alias.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "With transformAliasToInputFormat=1, the builder exposes the internal literal 'upsampled_count() as count' as the result key while the serializer still reads count() from the original query_columns, producing zero-filled series and meta.fields under the wrong name.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The substring filter test also matches negated or compound filters such as !event.type:error and event.type:error OR event.type:transaction, switching queries containing non-error events to sum(sample_weight) and dropping or misweighting transaction rows; parse the filter and operator instead.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The PR conflicts with case-043-base in five files: organization_events_stats.py, error_upsampling.py, discover.py, and both upsampling test modules.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The branch adds an unrelated sentry-repo gitlink.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/10600": {
+    "promplate": [
+      {
+        "text": "Backup-code login can authenticate without the account password by including any non-empty dummy totpCode, which skips verifyPassword",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Recovery-code single-use consumption is non-atomic",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Recovery-code flow has several paths that can lose or reject valid codes",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/14740": {
+    "promplate": [
+      {
+        "text": "evt is built without booking.iCalUID, so generateIcsString falls back to booking.uid as the ICS UID; when the original invitation used the generated or provider iCal UID, add-guest messages use a different UID and mail clients can create duplicate calendar entries. Include iCalUID: booking.iCalUID ?? undefined when constructing evt.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The permission check combines isTeamAdmin && isTeamOwner, but isTeamAdmin already returns true for both ADMIN and OWNER while isTeamOwner only returns true for OWNER; this excludes plain admins. Team admins see the add-guest action in the bookings list but every request fails with FORBIDDEN unless they are also the organizer or an attendee. Use isTeamAdmin or isTeamAdmin || isTeamOwner.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "blacklistedGuestEmails is lowercased, but each submitted guest is compared raw and without extractBaseEmail, so mixed-case addresses or +tag aliases of blocked addresses pass the filter and get inserted and invited, bypassing BLACKLISTED_GUEST_EMAILS. Normalize each guest to its lowercase base address before checking the blacklist.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/11059": {
+    "promplate": [
+      {
+        "text": "`z.string().toString()` produces a constant schema-definition string, so these are ordinary required properties rather than catch-all keys. `minimumTokenResponseSchema` demands a nonexistent numeric property and rejects normal shared refresh payloads, breaking Office 365 Calendar, Zoom, and Salesforce refreshes when sharing is enabled.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`refresh_token` is optional in provider refresh payloads, but when absent this injects the literal string `\"refresh_token\"`. Office 365 spreads that value over the stored credential, replacing the valid refresh token with the placeholder and causing later refreshes to fail.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "In shared mode this returns a native `Response`, while the local branch returns each SDK/Axios object. Google (`res?.data`), HubSpot, Zoho Bigin, and ZohoCRM treat the returned value as their original client response, so they receive missing fields, throw, or try to persist a `Response`, causing refreshes to fail or credentials to be overwritten with invalid JSON.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`parseRefreshTokenResponse` returns a Zod `SafeParse` result, but this caller stores it directly as `key`. After any non-shared Google refresh, the database contains `{ success, data }`, and the next constructor's `googleCredentialSchema.parse(credential.key)` throws, breaking that calendar connection. Store `key.data`.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`appStoreMetadata` is keyed by directory name (`googlecalendar`, `larkcalendar`, `office365calendar`, `office365video`, `zoomvideo`), while `app.slug` is `google-calendar`, `lark-calendar`, `office365-calendar`, `msteams`, and `zoom`. Those lookups return `undefined`, so the webhook responds 404 and cannot create or update credentials for those apps.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The third argument to `refreshOAuthTokens` is the Cal.com user id, but this method only receives `credential.id`. Shared Bigin refreshes therefore send a credential id as `calcomUserId`, selecting the wrong user's credentials or none and potentially syncing another user's token. Pass `credential.userId` from `biginAuth`.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Zoom's registered slug is `zoom`, but shared refreshes send `zoomvideo`. The sync endpoint cannot resolve the credential for this slug, so Zoom token refresh fails. Send `\"zoom\"`.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Salesforce never uses `refreshOAuthTokens`, so when sharing is enabled it still calls `login.salesforce.com` with the local `consumer_key` and `consumer_secret`, bypassing `CALCOM_CREDENTIAL_SYNC_ENDPOINT`. Deployments using the app store as the source of truth still require local refresh credentials and cannot refresh through the configured sync service. Route this refresh through `refreshOAuthTokens` with slug `salesforce`.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/10967": {
+    "promplate": [
+      {
+        "text": "`mainHostDestinationCalendar` is undefined when `destinationCalendar` is null or [], so dereferencing `.integration` throws for a Google Meet booking after its calendar is disconnected instead of falling back to Daily; use optional chaining or treat a missing destination as non-Google",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "For non-calendar results, `credentialId: undefined` is now recorded, discarding the ID returned by `createMeeting`; cancellation and seat-removal code only resolves video references that have a `credentialId`, so newly created Zoom/Teams meetings remain behind; retain `result.credentialId` for non-calendar results",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`updateEvent` populates neither `externalId` nor `credentialId`, so calendar results from `updateLocation` create booking references with both fields missing (previously recovered from `evt.destinationCalendar`), and later updates/cancellations cannot identify the credential or non-primary calendar; populate these fields from the updated reference",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`destinationCalendar` is initialized to `null` when neither the event type nor the first host has one, making the optional `push` a no-op; a collective booking where only a later host has a destination calendar drops that host's calendar; initialize the destination list to `[]` before appending",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "In the all-remaining recurring branch, the new outer loop repeats the block for every calendar reference but the block ignores the resolved `calendarCredential` and always deletes through `bookingToDelete.user.credentials` and the first reference on each booking; with multiple hosts this duplicates organizer deletions and never deletes later hosts' recurring events; use the current reference and credential for every booking",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "When `externalCalendarId` is falsy, the fallback compares each destination's non-empty `externalId` against `null`/`undefined`, so it never matches and `calendarId` is passed as `undefined`; the equivalent deletion fallback at line 317 then targets `primary`; preserve the previous destination-calendar fallback for references without a stored external ID",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Secondary-host creation always uses `destinationCalendar[0]` regardless of which credential is executing, so for a collective event the second Office 365 host tries to create on the first host's calendar ID; Lark and CalDAV through `BaseCalendarService` at `packages/lib/CalendarService.ts:156` have the same issue (CalDAV can filter to zero calendars yet report success); select the destination matching the active credential",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The billing condition is inverted: with team billing enabled it stores a public `slug` immediately and bypasses the publish/payment flow, while with billing disabled it stores neither `slug` nor `requestedSlug`, leaving the new organization unreachable; store `slug` on the non-billing branch and `requestedSlug` on the billing branch",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/14943": {
+    "promplate": [
+      {
+        "text": "Retry-cleanup branch matches every reminder with retryCount > 1, including already scheduled rows and non-SMS reminders, instead of only unscheduled SMS reminders; under overlapping cron runs this can delete the tracking row of an SMS already scheduled in Twilio, orphaning it so cancellation, rescheduling, or workflow edits cannot stop delivery.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "New failure bookkeeping can miss retry-count increments or abort the cron request when a reminder disappears concurrently.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/22532": {
+    "promplate": []
+  },
+  "https://github.com/calcom/cal.com/pull/22345": {
+    "promplate": [
+      {
+        "text": "Org and team authorization fragments lack outer parentheses around their OR expression, so when callers append conditions with AND, SQL precedence causes the leading authorization branch to bypass the added constraints and return out-of-scope rows.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The event-type filter at line 106 lacks outer parentheses around its OR expression, making it unsafe when combined with additional AND conditions.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/8087": {
+    "promplate": [
+      {
+        "text": "Async callback inside forEach discards the returned promise, so reschedule mutation can return while calendar lookup and deleteEvent/deleteMeeting cleanup are still pending, leaving rejections unhandled.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The same unawaited async loop exists in packages/app-store/vital/lib/reschedule.ts:125 and packages/app-store/wipemycalother/lib/reschedule.ts:125, and it also bypasses the surrounding try/catch.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The recurring-cancellation callback in packages/features/bookings/lib/handleCancelBooking.ts:461 introduces another unretained async boundary before deletion.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The calendar-credential scan starts and discards a lookup for intentionally excluded application variants.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/8330": {
+    "promplate": [
+      {
+        "text": "Returning true when dateOverrideExist is set bypasses the busy.every(...) check, exposing accepted bookings inside a date override as available and allowing double-bookings; skip only the recurring working-hours restriction, not busy-time validation.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The find predicate returns true for out-of-range intervals, so any second interval on the same day rejects the slot; split schedules can reject valid slots in both ranges, and the same inversion at lines 106\u2013127 rejects every slot when a date override has multiple ranges.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The containment test accepts partial overlaps because it only checks that the slot is not before the start and does not start after the end; a 13:30\u201314:30 slot is treated as inside a 14:00\u201318:00 override. Require the slot to start at or after start and end at or before end.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "workingHours is shifted using the organizer timezone offset at the current runtime date while slotStartTime uses the booking date's UTC time, causing valid slots to be rejected for dates with different DST offsets; apply the booking-date DST adjustment used by getSlots.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Comparing the converted start's UTC date with the slot's UTC date loses overrides whose organizer-local date crosses UTC midnight, allowing recurring hours to permit slots after the override ends; test containment directly against the converted interval instead of gating on a UTC date.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The offset is applied only after activeOverrides filters the raw organizer-local placeholder against the invitee's day, so cross-day timezone combinations can select the wrong day's override and shift it outside the intended interval; normalize overrides to actual intervals before selecting active overrides.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/7232": {
+    "promplate": [
+      {
+        "text": "The deployed CRON route leaves @sendgrid/client unauthenticated: sgMail.setApiKey configures @sendgrid/mail, not the @sendgrid/client singleton, and client.setApiKey from emailReminderManager.ts is not imported in production, so cancel requests fail with 401 and are swallowed.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The route deletes the only DB record of referenceId immediately after posting the cancellation, and no code calls DELETE /v3/user/scheduled_sends/{batchId}; cancelled entries therefore accumulate in SendGrid until the 100-entry limit is hit, causing cancellations to fail and reminder emails to send.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Paths with immediateDelete true, including reschedules in handleNewBooking.ts and workflow or workflow-step deletions, bypass the deferred cancellation flow, POST cancellations immediately, and cascade-delete the reminder, leaving no retry and allowing SendGrid's 100-pending-cancellation limit to be filled.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Batch-wide error handling bypasses or breaks the new deferred cancellation flow.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Unawaited cancellation writes can be lost before the request finishes.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/getsentry/sentry/pull/77754": {
+    "promplate": []
+  },
+  "https://github.com/getsentry/sentry/pull/80168": {
+    "promplate": []
+  },
+  "https://github.com/getsentry/sentry/pull/80528": {
+    "promplate": []
+  },
+  "https://github.com/getsentry/sentry/pull/67876": {
+    "promplate": [
+      {
+        "text": "OAuth callback state validation uses pipeline.signature, a deterministic MD5 of view class names that is identical for every user and exposed in the authorization URL. An attacker can supply their own authorization code and the known signature to pass the callback check, enabling callback/login CSRF; bind a random per-pipeline nonce and compare it instead.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "When the installation webhook has not yet created an Integration row, the pipeline advances without validating the installer. build_integration() later creates and links the integration from installation_id alone, and the pipeline state has no trusted sender, so the OAuth user is never compared with the GitHub user who installed the app. This fail-open path allows a mismatched installation to be attached during delayed or failed webhook delivery; require installer identity before advancing.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/getsentry/sentry/pull/93824": {
+    "promplate": [
+      {
+        "text": "The process type check rejects multiprocessing.context.SpawnProcess, so hung or unhealthy spawned flusher workers are never killed before replacement.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The same incompatible process guard in join() also rejects SpawnProcess and must use a compatible base/interface check.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "A replaced worker can keep running alongside its replacement, causing both to poll the same shards and flush duplicate Redis segments/spans.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The leaked and replacement workers share health and backpressure state, which can mask health failures.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/76186": {
+    "promplate": [
+      {
+        "text": "Moved attributes and trace enrichment are omitted on streaming calls, though preserved on non-streaming paths",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/103633": {
+    "promplate": [
+      {
+        "text": "Denial-cache key omits identity type, so anonymous:0 and render:0 collide; an anonymous dashboard-read denial can make a subsequent renderer read return false for 30 seconds, bypassing the renderer wildcard and breaking image rendering.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Denial-cache key uses ambiguous field encoding, so valid UIDs containing `_` can collide (e.g., `name=a_b, folder=c` versus `name=a, folder=b_c`), causing false access denials.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/getsentry/sentry/pull/95633": {
+    "promplate": [
+      {
+        "text": "Queue pool is created once on the factory but shut down by every SimpleQueueProcessingStrategy.close(), so after a Kafka rebalance the next create_with_partitions() strategy is backed by a dead pool",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The blanket except Exception in SimpleQueueProcessingStrategy.submit() catches queue.ShutDown from a dead pool and calls add_offset + complete_offset, committing offsets for messages without running the result processor",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/107534": {
+    "promplate": [
+      {
+        "text": "Shard splitting filters `expr` before `applyTemplateVariables`, so expressions like `$QUERY` survive when the selected variable is empty; in a mixed request, that empty target is passed alone to `runSplitQuery`, removed by the inner filter, then `runSplitGroupedQueries` throws at `requests.filter(...)[0].partition` with an unhandled `.then` rejection, preventing valid sibling targets from running.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Splitting before interpolation causes repeated ad hoc-filter application.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/106778": {
+    "promplate": [
+      {
+        "text": "useGrafanaPromRuleAbilities treats an undefined rule as supported once loading is false, so non-Grafana rows return Duplicate as [true, AlertingRuleCreate]; external or plugin-provided rules can show Duplicate using Grafana create permission instead of the datasource permission. Return unsupported abilities when no rule is supplied.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Delegating useAllAlertRuleAbilities to the shared helper drops CombinedRule.group passed to isFederatedRuleGroup because the helper hardcodes isFederated = false; federated Mimir rules become editable and show the Edit action in RuleActionsButtons. Preserve the federated signal in the shared path.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Pause/Resume and Delete menu items still require rulerRule even though their abilities are calculated from promRule; new prom-only list rows have undefined rulerRule, so users with full permissions lose these actions. Render and execute them from the Prom rule or load the ruler representation.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The Silence drawer guard still requires the optional rule to be a Grafana ruler alerting rule; prom-only list rows have no rule, so Silence remains visible and clickable but never opens SilenceGrafanaRuleDrawer. Mount the drawer for the Prom-only identifier and UID as well.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Recording-rule exports regress in the Prom-only Grafana row path.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Filtered-list return navigation regresses in the Prom-only Grafana row path.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "List reconciliation regresses in the Prom-only Grafana row path.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/90939": {
+    "promplate": []
+  },
+  "https://github.com/grafana/grafana/pull/94942": {
+    "promplate": [
+      {
+        "text": "SQL expressions are hard-disabled even when the retained sqlExpressions flag is enabled, so the frontend still exposes the SQL option but every backend query fails",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/79265": {
+    "promplate": [
+      {
+        "text": "tagDeviceUI inserts the device key into localCache before CreateOrUpdateDevice; if a new device is rejected, the stale entry remains and the next request hits the cache path, authenticating without persisting the device and allowing unlimited over-limit devices until TTL expiration",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "CountDevices, the limit comparison, and the upsert execute in separate sessions/transactions; concurrent first requests for distinct device IDs can all observe fewer than N devices and insert, exceeding the configured cap, so the check and write must be atomic/serializable",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "defaults.ini lacks the new configuration key, so standard environment overrides cannot configure the device limit",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/80329": {
+    "promplate": [
+      {
+        "text": "Annotation cleanup debug calls log at Error level on every successfully fetched or deleted batch, including zero-row checks and nil-error cases at lines 537, 554, 557, 576, and 579, causing false alerts; remove them or demote them to guarded debug logs.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Annotation cleanup logs include the entire ID list for large batches, causing severe log amplification; log without the ID payload.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Changing the cleanup ticker from 10 minutes to 1 minute runs every cleanup job ten times as often on all Grafana instances, increasing database/disk contention and multiplying concurrent cleanup attempts across replicas; restore the 10-minute interval unless the change is intentional and separately justified.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/90045": {
+    "promplate": [
+      {
+        "text": "SetDualWritingMode initializes an unset storage.dualwriting entry to Mode1 and only implements Mode1/Mode2 transitions, so configuring Mode3 is ignored and the mode-3 path is never exercised.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Write-behind legacy operations derive their timeout from the request context, which is canceled when the HTTP handler returns; a legacy SQL/API write can therefore be canceled after unified storage reports success, losing the mirror write with no returned or logged error.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Independent per-request goroutines allow legacy mirror operations to execute out of order; a Create followed by a Delete can run the delete first and then insert an already-deleted object, and updates can overwrite newer legacy state.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Returning on every unified-storage DELETE error removes the previous NotFound fallthrough to legacy deletion; if unified deletion succeeded but the asynchronous legacy delete failed, retrying DELETE receives NotFound and stops without cleaning the stale legacy row, with no reconciler to fix it.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/36882": {
+    "promplate": [
+      {
+        "text": "The Operator guide states that `rolling-updates` is mandatory, but the Operator no longer enforces or uses it.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/97529": {
+    "promplate": [
+      {
+        "text": "Restricting cacheMu to only the cache assignment allows concurrent BuildIndex calls for the same key after a cache miss, causing on-disk indices to open the same directory and memory indices to overwrite cache[key], leading to failed searches or lost updates; cache-miss builds need per-key serialization.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "TotalDocs iterates bleveBackend.cache without cacheMu while handleEvent can call BuildIndex and insert a new key into the map, risking Go's fatal concurrent map iteration and map write error; TotalDocs should read the cache under the lock or use a snapshot.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "PostgreSQL coverage for the startup path is disabled rather than repaired.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/33832": {
+    "promplate": [
+      {
+        "text": "Making `order()` abstract breaks already-compiled external `CryptoProvider` implementations with `AbstractMethodError`, preventing `CryptoIntegration.init()` and `AuthzClient.create()` from completing after upgrade; it needs a `default` implementation with priority higher than `AuthzClientCryptoProvider`'s `100`",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "A classpath containing multiple full `CryptoProvider` implementations is now resolved arbitrarily instead of failing fast",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/36880": {
+    "promplate": [
+      {
+        "text": "Per-client scope policies with defaultResourceType `Clients` are evaluated on the aggregate `Clients` resource, so one client's VIEW/MANAGE grant satisfies global `canView()`, `canManage()`, and `canManageClientScopes()`, exposing unrelated clients and enabling creation of arbitrary clients or edits to global client scopes.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The guard for mutually exclusive `ADMIN_FINE_GRAINED_AUTHZ_V2` and `ADMIN_FINE_GRAINED_AUTHZ` versions skips all removal handling when V2 is enabled, so deleting a client leaves its V2 client resource and per-client scope permissions stale for aggregate `Clients` evaluation.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Client permission lookup and display mishandle the new resource type.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/32918": {
+    "promplate": [
+      {
+        "text": "Early return in login-cache invalidation skips invalidation for an IDP linked to a disabled organization because cache eligibility is evaluated via the organization-aware isEnabled() (false) instead of the raw delegate model, leaving the cached ID behind when hideOnLogin, linkOnly, or BROKER_PUBLIC changes.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The OrganizationAwareIdentityProviderBean check does not filter hideOnLogin, linkOnly, or broker-public state on cached IDs hydrated by getForLogin after the organization is re-enabled, exposing the broker to login again.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/40940": {
+    "promplate": [
+      {
+        "text": "The null guard introduces a nullable subgroup count that violates the GroupModel contract",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The regression test can pass without reliably observing the deletion race",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The regression test does not clean up its reader",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/37429": {
+    "promplate": [
+      {
+        "text": "Frontend i18next bundles (including js/apps/admin-ui/maven-resources/theme/keycloak.v2/admin/messages/messages_en.properties:3138) were converted from i18next {{0}}/{{1}}/{{2}} placeholders to Java MessageFormat syntax, so validation failures render literal syntax such as {2,choice,...} instead of the invalid attribute and size bounds; i18next placeholders must be restored in both bundles",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/37038": {
+    "promplate": [
+      {
+        "text": "canManage() grants management for either VIEW or MANAGE, so an administrator with only an all-groups view permission passes auth.groups().requireManage() in GroupsResource.addTopLevelGroup() and can create top-level groups or move an existing group to the root; require MANAGE here apart from the manage-users role.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "getGroupIdsWithViewPermission() confuses authorization-resource IDs with group IDs: it passes groupResource.getId() to hasPermission(), which resolves direct resources with findByName() using the group ID, and then returns that resource UUID to callers expecting group IDs. This evaluates the all-groups fallback per resource and makes UsersResource/JpaUserProvider compare resource UUIDs with membership group IDs, causing permitted users to disappear from searches and counts; evaluate the specific resource, return its group-ID name, and exclude the all-groups resource.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The new GROUPS branch creates individual resources through resourceStore.create(...) without setting type = Groups. GroupPermissionsV2.getGroupIdsWithViewPermission() scans findByType(..., GROUPS_RESOURCE_TYPE), so each per-group resource is skipped and DB-side user filtering/counting sees no granted groups; set the resource type when creating these resources.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Adding Groups to the schema has no backfill for realms that already enabled V2 because init() returns immediately when adminPermissionsClient already exists. On upgrade those realms lack the group scopes and all-groups resource, so creating the first group permission fails while looking up view-members/manage-members/manage-membership, and fallback evaluation cannot find the type resource; initialize or migrate existing admin-permissions clients when the schema grows.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "V2 per-group resources are named with the bare group ID, but JpaUserProvider.groupsWithPermissionsSubquery() still requires a resource named group.resource.<groupId> whenever UserModel.GROUPS is set by UsersResource. Consequently, group-filtered user search and the parameterized count path match no users unless a legacy V1 resource exists; update provider filtering to recognize V2 group resources.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/37634": {
+    "promplate": [
+      {
+        "text": "Initial offline-access tokens are encoded as `on` because `createClientAccessToken()` runs before `generateRefreshToken()` creates the offline session; the first offline access can then remove the online session, so consumers trusting the prefix query only the online store and miss a still-valid token. Fix by deriving offline issuance from the requested `offline_access` scope or encoding the token after offline-session creation.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Shortcut `cc` is never emitted for client-credentials tokens: `ClientCredentialsGrantType.process()` calls `generateAccessToken()` directly and never enters `OAuth2GrantTypeBase.createTokenResponse()` where `Constants.GRANT_TYPE` is set, so tokens encode `na` and grant-based consumers cannot identify service-account tokens. Set the attribute before generating the token or centralize propagation for all grant paths.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Shortcut `pg` is never emitted for UMA permission tokens: `PermissionGrantType.process()` delegates RPT creation to `AuthorizationTokenService.createAuthorizationResponse()`, which builds a fresh `ClientSessionContext` and calls `generateAccessToken()` without setting `Constants.GRANT_TYPE`, so UMA access tokens encode `na`. Propagate the UMA grant type into the RPT creation context.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Only `StandardTokenExchangeProvider` covers the `te` grant type; `V1TokenExchangeProvider`, `FederatedTokenExchangeProvider`, and `SubjectImpersonationTokenExchangeProvider` generate tokens through `AbstractTokenExchangeProvider.exchangeClientToOIDCClient()` without setting the attribute, so supported token-exchange tokens encode `na` instead of `te`. Propagate the grant type in the shared token-creation path.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Access-token IDs encode incorrect context for initial offline-access tokens, client-credentials grants, UMA grants, and most token-exchange flows, so consumers cannot reliably select the right session store or grant handling.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/38446": {
+    "promplate": [
+      {
+        "text": "Skipping RecoveryAuthnCodesCredentialProvider.createCredential does not invalidate the existing local recovery-code credential for federated users, so old local codes can still be accepted through the global local provider; local fallback can likewise leave an older external credential intact.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The exhaustion branch calls removeStoredCredentialById, which only touches Keycloak's local/federated credential store and not a custom user-storage provider; an exhausted provider-backed recovery-code credential can remain configuredFor true and cause getNextRecoveryAuthnCode().get() to throw NoSuchElementException on the next form render.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  }
+}
