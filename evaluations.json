@@ -22,7 +22,7 @@
       ],
       "false_positives": [
         {
-          "candidate": "StringIndexOutOfBoundsException in diagnostic substring calculation: when start + end >= value.length(), value.substring(start, value.length() - end) throws because the end index is less than start, crashing the Maven goal instead of reporting the HTML violation (e.g. value=\"ab\", sanitized=\"aab\" → substring(1, 0))"
+          "candidate": "StringIndexOutOfBoundsException in diagnostic substring calculation: when start + end >= value.length(), value.substring(start, value.length() - end) throws because the end index is less than start, crashing the Maven goal instead of reporting the HTML violation (e.g. value=\"ab\", sanitized=\"aab\" \u2192 substring(1, 0))"
         },
         {
           "candidate": "verifySafeHtml throws RuntimeException on I/O failure while verify() only catches IOException, so the unchecked exception propagates through the Mojo with a confusing stack trace instead of a clean MojoExecutionException; it should declare throws MojoExecutionException and propagate accordingly"
@@ -38,7 +38,7 @@
           "category": "doc_defect"
         },
         {
-          "golden_comment": "The totpStep1 value uses Traditional Chinese terms in the Simplified Chinese file (zh_CN), which is likely incorrect for this locale. Please verify the locale‑appropriate translation.",
+          "golden_comment": "The totpStep1 value uses Traditional Chinese terms in the Simplified Chinese file (zh_CN), which is likely incorrect for this locale. Please verify the locale\u2011appropriate translation.",
           "severity": "Medium",
           "category": "doc_defect"
         },
@@ -73,7 +73,7 @@
           "reasoning": "Both identify the same constructor validation bug: grantType is validated twice via requireNonNull while rawTokenId is never validated, allowing null rawTokenId values."
         },
         {
-          "golden_comment": "In isAccessTokenId, the substring for the grant shortcut and the equality check look inverted: the grant shortcut occupies indices 4–5 (substring(4,6)), and a match should return true (combined with UUID check), not false.",
+          "golden_comment": "In isAccessTokenId, the substring for the grant shortcut and the equality check look inverted: the grant shortcut occupies indices 4\u20135 (substring(4,6)), and a match should return true (combined with UUID check), not false.",
           "severity": "High",
           "category": "bug",
           "matched_candidate": "AssertEvents.isAccessTokenId() has an inverted condition (missing `!`), so it returns false for the expected token shortcut and accepts any wrong grant type",
@@ -286,7 +286,7 @@
           "golden_comment": "Dead code exists where ASN1Encoder instances are created and written to, but their results are immediately discarded. The actual encoding is performed by new ASN1Encoder instances created in the subsequent return statement, rendering the earlier operations useless.",
           "severity": "Low",
           "category": "perf",
-          "matched_candidate": "Lines 114–115 in AuthzClientCryptoProvider create ASN1Encoder instances, call write(), and discard the result; the actual encoding happens in the writeDerSeq call on line 117, so these lines are dead code and can be removed.",
+          "matched_candidate": "Lines 114\u2013115 in AuthzClientCryptoProvider create ASN1Encoder instances, call write(), and discard the result; the actual encoding happens in the writeDerSeq call on line 117, so these lines are dead code and can be removed.",
           "confidence": 0.98,
           "reasoning": "The candidate identifies the same dead-code issue: ASN1Encoder instances are created and written to on earlier lines, but their results are discarded, while the actual encoding occurs later in writeDerSeq/return statement. The wording differs but the underlying concern is identical."
         }
@@ -336,7 +336,7 @@
       "skipped": false,
       "true_positives": [
         {
-          "golden_comment": "The reader thread isn’t waited for; flipping deletedAll to true and asserting immediately can race and miss exceptions added just after the flag change, making this test flaky.",
+          "golden_comment": "The reader thread isn\u2019t waited for; flipping deletedAll to true and asserting immediately can race and miss exceptions added just after the flag change, making this test flaky.",
           "severity": "Medium",
           "category": "concurrency",
           "matched_candidate": "The test's reader thread is not joined before `assertThat`, so exceptions caught in its final iteration can occur after the assertion snapshot and cause a false negative.",
@@ -426,7 +426,7 @@
       ],
       "false_negatives": [
         {
-          "golden_comment": "In the SpanFlusher flush loop, metric tags inconsistently use 'shard' (e.g., in spans.buffer.flusher.produce and spans.buffer.segment_size_bytes) and 'shards' (in spans.buffer.flusher.wait_produce) for the same shard identifier value. This prevents correct metric aggregation across flush stages — dashboards and alerts filtering by tag 'shard' will miss data tagged as 'shards' and vice versa.",
+          "golden_comment": "In the SpanFlusher flush loop, metric tags inconsistently use 'shard' (e.g., in spans.buffer.flusher.produce and spans.buffer.segment_size_bytes) and 'shards' (in spans.buffer.flusher.wait_produce) for the same shard identifier value. This prevents correct metric aggregation across flush stages \u2014 dashboards and alerts filtering by tag 'shard' will miss data tagged as 'shards' and vice versa.",
           "severity": "Medium",
           "category": "bug"
         },
@@ -441,7 +441,7 @@
           "category": "bug"
         },
         {
-          "golden_comment": "Sleep in test_consumer.py won’t actually wait because time.sleep was monkeypatched above; consider restoring sleep or using a different sync to ensure the flusher has time to process.",
+          "golden_comment": "Sleep in test_consumer.py won\u2019t actually wait because time.sleep was monkeypatched above; consider restoring sleep or using a different sync to ensure the flusher has time to process.",
           "severity": "Medium",
           "category": "test_gap"
         }
@@ -634,7 +634,7 @@
       ],
       "false_negatives": [
         {
-          "golden_comment": "Wrong value `6` passed for `group_2` occurrence — the data packet specifies `\"group_2\": 10`. Should be `10` to accurately reflect the test scenario, which will ensure the test produces the correct occurrence data.",
+          "golden_comment": "Wrong value `6` passed for `group_2` occurrence \u2014 the data packet specifies `\"group_2\": 10`. Should be `10` to accurately reflect the test scenario, which will ensure the test produces the correct occurrence data.",
           "severity": "Medium",
           "category": "test_gap"
         }
@@ -835,7 +835,7 @@
       "skipped": false,
       "true_positives": [
         {
-          "golden_comment": "Using Python’s built-in hash() to build cache keys is non-deterministic across processes (hash randomization), so keys won’t match across workers and invalidate_upsampling_cache may fail to delete them. Use a deterministic serialization of project_ids for the cache key.",
+          "golden_comment": "Using Python\u2019s built-in hash() to build cache keys is non-deterministic across processes (hash randomization), so keys won\u2019t match across workers and invalidate_upsampling_cache may fail to delete them. Use a deterministic serialization of project_ids for the cache key.",
           "severity": "Low",
           "category": "data",
           "matched_candidate": "invalidate_upsampling_cache also uses non-deterministic hash() to build the key, so cache invalidation from a different worker won't clear the actual key, making invalidation a silent no-op",
@@ -1083,7 +1083,7 @@
           "golden_comment": "The cleanup job ticker was changed from 10 minutes to 1 minute, which can lead to increased database load and contention due to more frequent execution of cleanup tasks. This change should be reviewed to ensure it aligns with performance expectations.",
           "severity": "Low",
           "category": "perf",
-          "matched_candidate": "Cleanup ticker interval was changed from 10 minutes to 1 minute while the cleanup timeout remains 9 minutes, causing overlapping cleanup sweeps and roughly 10× increased database load.",
+          "matched_candidate": "Cleanup ticker interval was changed from 10 minutes to 1 minute while the cleanup timeout remains 9 minutes, causing overlapping cleanup sweeps and roughly 10\u00d7 increased database load.",
           "confidence": 0.95,
           "reasoning": "Both comments identify the same issue: the cleanup ticker interval was reduced from 10 minutes to 1 minute, leading to roughly 10x increased database load/contention. The candidate adds extra detail about overlap with the 9-minute timeout, but the underlying concern is identical."
         }
@@ -1396,12 +1396,12 @@
           "category": "bug"
         },
         {
-          "golden_comment": "record_for_host compares lower(host) = ? but does not normalize the parameter’s case, so mixed‑case referer hosts may fail to match even though comparison intends to be case‑insensitive.",
+          "golden_comment": "record_for_host compares lower(host) = ? but does not normalize the parameter\u2019s case, so mixed\u2011case referer hosts may fail to match even though comparison intends to be case\u2011insensitive.",
           "severity": "Medium",
           "category": "bug"
         },
         {
-          "golden_comment": "Because this migration inserts embeddable_hosts rows with raw SQL, any existing embeddable_hosts values that include http:// or /https:// or path segments won’t go through the EmbeddableHost model’s normalization, so the new host lookup (which compares only the bare host) may fail for migrated data. Consider ensuring that migrated hosts are normalized to the same format as newly created EmbeddableHost records so existing embedding configurations keep working.",
+          "golden_comment": "Because this migration inserts embeddable_hosts rows with raw SQL, any existing embeddable_hosts values that include http:// or /https:// or path segments won\u2019t go through the EmbeddableHost model\u2019s normalization, so the new host lookup (which compares only the bare host) may fail for migrated data. Consider ensuring that migrated hosts are normalized to the same format as newly created EmbeddableHost records so existing embedding configurations keep working.",
           "severity": "High",
           "category": "data"
         },
@@ -1561,7 +1561,7 @@
           "golden_comment": "BlockedEmail.should_block_email? method has side effects during a read operation - it updates statistics even when just checking if an email should be blocked. This could cause race conditions in concurrent environments and makes the method name misleading.",
           "severity": "Medium",
           "category": "concurrency",
-          "matched_candidate": "When SiteSetting.call_discourse_hub? is true, users_controller.rb calls user.valid? before user.save, so EmailValidator#validate_each runs twice and BlockedEmail.should_block? increments match_count twice per blocked registration attempt, inflating statistics by 2×.",
+          "matched_candidate": "When SiteSetting.call_discourse_hub? is true, users_controller.rb calls user.valid? before user.save, so EmailValidator#validate_each runs twice and BlockedEmail.should_block? increments match_count twice per blocked registration attempt, inflating statistics by 2\u00d7.",
           "confidence": 0.85,
           "reasoning": "Both identify the same underlying side effect in BlockedEmail.should_block?: it increments statistics/match_count during a check operation. The candidate describes a specific manifestation (double increment when validation runs twice), while the golden describes the broader side-effect/race-condition/naming concern. This is a semantic match."
         }
@@ -1699,7 +1699,7 @@
           "golden_comment": "The ERB block closes with end if, which is invalid Ruby/ERB and will raise at render; it should just be end to close the if block.",
           "severity": "Medium",
           "category": "bug",
-          "matched_candidate": "Invalid Ruby syntax in app/views/embed/best.html.erb: `<%- end if %>` is not valid Ruby — `end` cannot take a statement modifier, so it raises a SyntaxError and prevents the template from rendering. The trailing `if` should be removed.",
+          "matched_candidate": "Invalid Ruby syntax in app/views/embed/best.html.erb: `<%- end if %>` is not valid Ruby \u2014 `end` cannot take a statement modifier, so it raises a SyntaxError and prevents the template from rendering. The trailing `if` should be removed.",
           "confidence": 0.98,
           "reasoning": "Both identify the same bug: `<%- end if %>` in app/views/embed/best.html.erb is invalid Ruby/ERB syntax and should be changed to `end`. The candidate's wording is different but points to the exact same issue."
         },
@@ -2036,7 +2036,7 @@
           "golden_comment": "The parseRefreshTokenResponse function incorrectly sets refresh_token to the hardcoded string 'refresh_token' when it's missing from the OAuth refresh token response. This invalidates the token, breaking subsequent token refreshes and causing authentication failures.",
           "severity": "High",
           "category": "bug",
-          "matched_candidate": "Fallback writes the literal string \"refresh_token\" to the DB when the sync response omits refresh_token, corrupting the stored credential so future non-sync OAuth refreshes fail with invalid_grant — omit the field or preserve the existing value",
+          "matched_candidate": "Fallback writes the literal string \"refresh_token\" to the DB when the sync response omits refresh_token, corrupting the stored credential so future non-sync OAuth refreshes fail with invalid_grant \u2014 omit the field or preserve the existing value",
           "confidence": 0.98,
           "reasoning": "Both identify the same bug: when the OAuth response omits refresh_token, the code falls back to the literal string \"refresh_token\", corrupting the stored credential and breaking subsequent refreshes. The candidate describes the same mechanism and consequence with different wording."
         },
@@ -2052,15 +2052,15 @@
           "golden_comment": "When APP_CREDENTIAL_SHARING_ENABLED and CALCOM_CREDENTIAL_SYNC_ENDPOINT are set, the refreshFunction helper returns the fetch Response, but several callers (for example GoogleCalendarService.refreshAccessToken expecting res.data, and HubspotCalendarService.refreshAccessToken expecting a HubspotToken) assume it returns the integration-specific token object. That mismatch will cause runtime errors in the sync-enabled path unless the return type or those call sites are adjusted.",
           "severity": "High",
           "category": "api",
-          "matched_candidate": "Google Calendar token refresh path returns the wrong response shape: refreshOAuthTokens returns a raw fetch Response with no .data property, so res?.data is undefined and token.access_token throws a TypeError that is swallowed, making token refresh silently a no-op when credential sync is enabled — read the body via res.json() when the sync path is taken",
+          "matched_candidate": "Google Calendar token refresh path returns the wrong response shape: refreshOAuthTokens returns a raw fetch Response with no .data property, so res?.data is undefined and token.access_token throws a TypeError that is swallowed, making token refresh silently a no-op when credential sync is enabled \u2014 read the body via res.json() when the sync path is taken",
           "confidence": 0.88,
           "reasoning": "The candidate identifies the same root cause as the golden comment: when credential sync/share is enabled, the refresh helper returns a raw fetch Response instead of the integration-specific token object, while callers like GoogleCalendarService assume `res.data`/a token object. It accurately points to the wrong response shape causing runtime failure in the sync-enabled path, even though it only explicitly cites the Google Calendar call site rather than also Hubspot."
         },
         {
-          "golden_comment": "When the sync endpoint path is used, res is a fetch Response and has no .data; res?.data will be undefined and token.access_token will throw at runtime. This relies on a consistent return shape from refreshOAuthTokens, which isn’t guaranteed currently.",
+          "golden_comment": "When the sync endpoint path is used, res is a fetch Response and has no .data; res?.data will be undefined and token.access_token will throw at runtime. This relies on a consistent return shape from refreshOAuthTokens, which isn\u2019t guaranteed currently.",
           "severity": "High",
           "category": "bug",
-          "matched_candidate": "Google Calendar token refresh path returns the wrong response shape: refreshOAuthTokens returns a raw fetch Response with no .data property, so res?.data is undefined and token.access_token throws a TypeError that is swallowed, making token refresh silently a no-op when credential sync is enabled — read the body via res.json() when the sync path is taken",
+          "matched_candidate": "Google Calendar token refresh path returns the wrong response shape: refreshOAuthTokens returns a raw fetch Response with no .data property, so res?.data is undefined and token.access_token throws a TypeError that is swallowed, making token refresh silently a no-op when credential sync is enabled \u2014 read the body via res.json() when the sync path is taken",
           "confidence": 0.97,
           "reasoning": "Both comments identify the same bug: when the sync path is used, refreshOAuthTokens returns a raw fetch Response lacking .data, causing res?.data to be undefined and token.access_token to throw at runtime. The candidate adds extra context about the swallowed error and a suggested fix, but the core issue is identical."
         },
@@ -2068,7 +2068,7 @@
           "golden_comment": "The `appCredentialWebhookRequestBodySchema.parse` function can throw on invalid payloads, resulting in 500 Internal Server Errors instead of the expected 400 Bad Request responses. This can lead to confusion for clients and hinder proper error handling.",
           "severity": "Medium",
           "category": "api",
-          "matched_candidate": "Webhook handler lacks an HTTP method guard and accepts all verbs; GET/PUT/DELETE requests with an empty body cause zod.parse to throw a 500 instead of a clean rejection — add a method check before the auth check",
+          "matched_candidate": "Webhook handler lacks an HTTP method guard and accepts all verbs; GET/PUT/DELETE requests with an empty body cause zod.parse to throw a 500 instead of a clean rejection \u2014 add a method check before the auth check",
           "confidence": 0.72,
           "reasoning": "Both comments identify that an unhandled zod parse failure causes a 500 instead of a proper client-side rejection. The candidate frames it around missing HTTP method guard and empty-body requests, but it still points to the same underlying parse-throws-to-500 issue."
         }
@@ -2249,7 +2249,7 @@
           "category": "bug"
         },
         {
-          "golden_comment": "The Calendar interface now requires createEvent(event, credentialId), but some implementations (e.g., Lark/Office365) still declare createEvent(event) only—this breaks the interface contract (also applies to other locations in the PR).",
+          "golden_comment": "The Calendar interface now requires createEvent(event, credentialId), but some implementations (e.g., Lark/Office365) still declare createEvent(event) only\u2014this breaks the interface contract (also applies to other locations in the PR).",
           "severity": "Low",
           "category": "api"
         },
@@ -2304,6 +2304,72 @@
       "fn": 1,
       "errors_count": 0,
       "precision": 0.25,
+      "recall": 0.5,
+      "tool": "greptile-v4-1"
+    }
+  },
+  "https://github.com/calcom/cal.com/pull/14740": {
+    "greptile-v4-1": {
+      "skipped": false,
+      "true_positives": [
+        {
+          "golden_comment": "The logic for checking team admin/owner permissions is incorrect. This condition uses AND (&&) which requires both isTeamAdmin AND isTeamOwner to be true, but it should use OR (||) since a user needs to be either an admin OR an owner to have permission.",
+          "severity": "Critical",
+          "category": "bug",
+          "matched_candidate": "Authorization check in addGuests.handler.ts uses `&&` instead of `||` in `isTeamAdminOrOwner`, so team admins who are not owners are silently denied access.",
+          "confidence": 0.98,
+          "reasoning": "Both comments identify the identical bug: the team admin/owner permission check uses `&&` (AND) instead of `||` (OR), which incorrectly denies access to users who are admins but not owners. Wording differs but the underlying issue is the same."
+        },
+        {
+          "golden_comment": "uniqueGuests filters out existing attendees and blacklisted emails but does not deduplicate duplicates within the input; createMany can insert duplicate attendee rows if the client submits repeated emails.",
+          "severity": "Medium",
+          "category": "bug",
+          "matched_candidate": "The `guests` input array is not deduplicated before `createMany`, allowing duplicate `Attendee` rows for the same email via direct API calls.",
+          "confidence": 0.98,
+          "reasoning": "Both identify the same bug: the input guests/emails are not deduplicated before createMany, allowing duplicate Attendee rows for repeated emails. Only wording differs."
+        },
+        {
+          "golden_comment": "Starting with an array containing an empty string may cause validation issues. Consider starting with an empty array [] and handling the empty state in the MultiEmail component instead.",
+          "severity": "Low",
+          "category": "bug",
+          "matched_candidate": "`multiEmailValue` is initialized to `[\"\"]`, so the early-return guard on empty length never triggers and clicking Add immediately shows a uniqueness/validity error.",
+          "confidence": 0.95,
+          "reasoning": "Both comments identify the same issue: `multiEmailValue` is initialized to an array containing an empty string `[\"\"]`, which causes validation/guard problems and should likely start as an empty array with empty-state handling in the component."
+        }
+      ],
+      "false_positives": [
+        {
+          "candidate": "The caught `err` in the add-guests email sending try/catch is silently swallowed instead of being logged, hiding email-delivery failures."
+        },
+        {
+          "candidate": "`ZAddGuestsInputSchema` is defined inside the component body and recreated on every render instead of being moved to module scope."
+        }
+      ],
+      "false_negatives": [
+        {
+          "golden_comment": "The addGuests.handler.ts blacklist check uses blacklistedGuestEmails.includes(guest) after lowercasing the blacklist but not the input guest emails, allowing attackers to bypass BLACKLISTED_GUEST_EMAILS restrictions by submitting emails with uppercase characters.",
+          "severity": "High",
+          "category": "security"
+        },
+        {
+          "golden_comment": "The sendAddGuestsEmails function in email-manager.ts passes the full calendarEvent.attendees array when determining which attendees receive AttendeeScheduledEmail vs AttendeeAddGuestsEmail, but checks if newGuests.includes(attendee.email) where newGuests is the input guests array.",
+          "severity": "Medium",
+          "category": "bug"
+        },
+        {
+          "golden_comment": "The `sendAddGuestsEmails` function does not check the `disableStandardEmails` flags in the `EventType` metadata, which may result in sending emails to hosts/attendees even when standard emails are disabled for the event type.",
+          "severity": "Medium",
+          "category": "bug"
+        }
+      ],
+      "errors": [],
+      "total_candidates": 5,
+      "total_golden": 6,
+      "tp": 3,
+      "fp": 2,
+      "fn": 3,
+      "errors_count": 0,
+      "precision": 0.6,
       "recall": 0.5,
       "tool": "greptile-v4-1"
     }
