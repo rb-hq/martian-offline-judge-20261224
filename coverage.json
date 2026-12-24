@@ -1,0 +1,9 @@
+{
+  "tool": "gitar-v2",
+  "expected": 50,
+  "valid": 49,
+  "deferred": [
+    "https://github.com/keycloak/keycloak/pull/36880"
+  ],
+  "complete": false
+}
