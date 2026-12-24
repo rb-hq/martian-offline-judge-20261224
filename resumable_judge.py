@@ -17,6 +17,7 @@ def save(p,x):
 def h(s): return hashlib.sha256(s.encode()).hexdigest()
 class Stop(Exception): pass
 PIN='2fe7cc4fb993801774b1d39ab7066be6105692b7'
+DEFERRED=set()
 def bound(out,stage,tool,case,payload):
     path=out/('fingerprints-'+tool+'.json'); values=load(path); key=stage+'|'+case
     digest=h(json.dumps({'pin':PIN,'model':os.environ.get('MARTIAN_MODEL','deepseek-flash'),'tool':tool,'stage':stage,'input':payload},sort_keys=True,ensure_ascii=False))
@@ -27,6 +28,7 @@ async def stage_extract(data,tool,out,sem):
     path=out/'candidates.json'; c=load(path); client=ex.CandidateExtractor(); client.client=client.client.with_options(max_retries=0,timeout=120)
     jobs=[]
     for case,v in data.items():
+        if case in DEFERRED:continue
         for rev in v['reviews']:
             if rev['tool']!=tool:continue
             text=ex.get_all_comment_text(rev['review_comments'])
@@ -50,8 +52,8 @@ async def stage_dedup(tool,out,sem):
     c=load(out/'candidates.json');path=out/'dedup_groups.json';g=load(path);de.MAX_RETRIES=1;de.LLM_CALL_TIMEOUT=120
     client=de.DedupLLM();client.client=client.client.with_options(max_retries=0,timeout=120)
     for u,t in c.items():
-        if tool in t:bound(out,'dedup',tool,u,[de.DEDUP_PROMPT,[x['text'] for x in t[tool] if x.get('text')]])
-    jobs=[(u,[x['text'] for x in t[tool] if x.get('text')]) for u,t in c.items() if tool in t and tool not in g.get(u,{})]
+        if u not in DEFERRED and tool in t:bound(out,'dedup',tool,u,[de.DEDUP_PROMPT,[x['text'] for x in t[tool] if x.get('text')]])
+    jobs=[(u,[x['text'] for x in t[tool] if x.get('text')]) for u,t in c.items() if u not in DEFERRED and tool in t and tool not in g.get(u,{})]
     jobs=[(u,x) for u,x in jobs if len(x)>=de.MIN_CANDIDATES]
     async def one(case,texts):
         async with sem:
@@ -91,6 +93,7 @@ async def stage_judge(data,tool,out,sem):
                 return r
     try:
         for case,v in data.items():
+            if case in DEFERRED:continue
             for rev in v['reviews']:
                 if rev['tool']!=tool:continue
                 if case not in c or tool not in c[case]:
@@ -106,10 +109,20 @@ async def stage_judge(data,tool,out,sem):
 async def main(args):
     data=load(pathlib.Path('results/benchmark_data.json'));out=pathlib.Path('results')/os.environ.get('MARTIAN_MODEL','deepseek-flash')
     assert sum(r['tool']==args.tool for v in data.values() for r in v['reviews'])==50
+    deferred_file=out/'deferred-cases.json'
+    if deferred_file.exists():
+        deferred=load(deferred_file,[])
+        if not isinstance(deferred,list) or any(u not in data for u in deferred):raise Stop('invalid deferred case file')
+        DEFERRED.update(deferred)
     sem=asyncio.Semaphore(args.concurrency)
     if args.stage in ('extract','all'): await stage_extract(data,args.tool,out,sem)
     if args.stage in ('dedup','all'): await stage_dedup(args.tool,out,sem)
-    if args.stage in ('judge','all'): await stage_judge(data,args.tool,out,sem)
+    if args.stage in ('judge','all'):
+        await stage_judge(data,args.tool,out,sem)
+        completed=load(out/'evaluations.json')
+        n=sum(args.tool in v and not v[args.tool].get('errors_count',0) for v in completed.values())
+        save(out/'coverage.json',{'tool':args.tool,'expected':50,'valid':n,'deferred':sorted(DEFERRED),'complete':n==50})
+        print(f'Coverage {n}/50, deferred {len(DEFERRED)}',flush=True)
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--tool',required=True);p.add_argument('--stage',choices=['all','extract','dedup','judge'],default='all');p.add_argument('--concurrency',type=int,default=5);a=p.parse_args()
     if a.concurrency<1 or a.concurrency>10:sys.exit('invalid concurrency')
