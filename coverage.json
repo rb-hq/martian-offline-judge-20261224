@@ -1,0 +1,9 @@
+{
+  "tool": "cubic-v2",
+  "expected": 50,
+  "valid": 49,
+  "deferred": [
+    "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/5"
+  ],
+  "complete": false
+}

@@ -630,5 +630,64 @@
         11
       ]
     ]
+  },
+  "https://github.com/grafana/grafana/pull/97529": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ]
+  },
+  "https://github.com/getsentry/sentry/pull/80528": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  "https://github.com/getsentry/sentry/pull/80168": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/1": {
+    "cubic-v2": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ]
   }
 }

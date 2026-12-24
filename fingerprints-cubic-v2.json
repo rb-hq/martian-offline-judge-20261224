@@ -143,5 +143,9 @@
   "judge|https://github.com/calcom/cal.com/pull/14740": "6e724c74e8a70cd3c09dbe038686f8c88f735dd073cd2852d9ac85fb9a3f74f6",
   "judge|https://github.com/calcom/cal.com/pull/10600": "555fa8aea088dee0fc6e95c64c26134af512299d928cc3f6bb0da474dc25839b",
   "judge|https://github.com/calcom/cal.com/pull/10967": "5f4efbbcda8ee86b11aac4bc24a2f29093990c07c7e12f4c5d0d846eebfc5d7b",
-  "judge|https://github.com/calcom/cal.com/pull/8087": "1a447ce1f729a3b89a65c41ac827769b5f33b1e420a837fdcf8a7238cc748499"
+  "judge|https://github.com/calcom/cal.com/pull/8087": "1a447ce1f729a3b89a65c41ac827769b5f33b1e420a837fdcf8a7238cc748499",
+  "judge|https://github.com/ai-code-review-evaluation/sentry-greptile/pull/1": "990f3ef832f4e233c344b369729bd2d69d89131592a024a9b8422c9d4dc7ac03",
+  "judge|https://github.com/grafana/grafana/pull/97529": "7371f907366c329eeff3765662249ce1d1a912a5f61722064a5be3b8e9e8b706",
+  "judge|https://github.com/getsentry/sentry/pull/80168": "72874c92494dfb51563c29e22edab26ff179e7b154a039999749ea222bb4775e",
+  "judge|https://github.com/getsentry/sentry/pull/80528": "cd9c6f5399286c532ef55a0c4e4b256fcf252bddddcb9dce9bd8294a07c73f7c"
 }

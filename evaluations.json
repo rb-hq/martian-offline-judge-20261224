@@ -22,7 +22,7 @@
       ],
       "false_negatives": [
         {
-          "golden_comment": "The totpStep1 value uses Traditional Chinese terms in the Simplified Chinese file (zh_CN), which is likely incorrect for this locale. Please verify the locale‑appropriate translation.",
+          "golden_comment": "The totpStep1 value uses Traditional Chinese terms in the Simplified Chinese file (zh_CN), which is likely incorrect for this locale. Please verify the locale\u2011appropriate translation.",
           "severity": "Medium",
           "category": "doc_defect"
         },
@@ -67,7 +67,7 @@
           "reasoning": "Both identify the same copy-paste validation bug in AccessTokenContext constructor: grantType is checked twice while rawTokenId is not validated, allowing a null rawTokenId to pass. The ordinal difference ('fourth' vs 'second requireNonNull') does not change the underlying issue."
         },
         {
-          "golden_comment": "In isAccessTokenId, the substring for the grant shortcut and the equality check look inverted: the grant shortcut occupies indices 4–5 (substring(4,6)), and a match should return true (combined with UUID check), not false.",
+          "golden_comment": "In isAccessTokenId, the substring for the grant shortcut and the equality check look inverted: the grant shortcut occupies indices 4\u20135 (substring(4,6)), and a match should return true (combined with UUID check), not false.",
           "severity": "High",
           "category": "bug",
           "matched_candidate": "The new access-token matcher in AssertEvents reads the wrong substring for the grant shortcut and returns false when a match is found, rejecting valid grant shortcuts",
@@ -165,7 +165,7 @@
           "candidate": "UpgradeTest.java: The default-strategy test case returns before the new rolling-updates feature flag is enabled, so the `null` branch no longer covers the rolling-update path."
         },
         {
-          "candidate": "advanced-configuration.adoc: The warning is broader than the implementation—the default `<not set>` strategy still works without `rolling-updates`, so saying the operator will fail is misleading."
+          "candidate": "advanced-configuration.adoc: The warning is broader than the implementation\u2014the default `<not set>` strategy still works without `rolling-updates`, so saying the operator will fail is misleading."
         }
       ],
       "false_negatives": [
@@ -344,7 +344,7 @@
           "reasoning": "Both comments identify the same issue: GroupAdapter.getSubGroupsCount() returns null when the model is missing, violating the GroupModel contract and risking NPEs in callers. The candidate adds extra detail about unboxing Long and suggested fixes, but the core concern is identical."
         },
         {
-          "golden_comment": "The reader thread isn’t waited for; flipping deletedAll to true and asserting immediately can race and miss exceptions added just after the flag change, making this test flaky.",
+          "golden_comment": "The reader thread isn\u2019t waited for; flipping deletedAll to true and asserting immediately can race and miss exceptions added just after the flag change, making this test flaky.",
           "severity": "Medium",
           "category": "concurrency",
           "matched_candidate": "In GroupTest, the test asserts on caughtExceptions without synchronizing with the reader thread, so it can pass without performing a concurrent read and may miss late failures; synchronize with the reader thread before asserting.",
@@ -414,7 +414,7 @@
       "skipped": false,
       "true_positives": [
         {
-          "golden_comment": "In the SpanFlusher flush loop, metric tags inconsistently use 'shard' (e.g., in spans.buffer.flusher.produce and spans.buffer.segment_size_bytes) and 'shards' (in spans.buffer.flusher.wait_produce) for the same shard identifier value. This prevents correct metric aggregation across flush stages — dashboards and alerts filtering by tag 'shard' will miss data tagged as 'shards' and vice versa.",
+          "golden_comment": "In the SpanFlusher flush loop, metric tags inconsistently use 'shard' (e.g., in spans.buffer.flusher.produce and spans.buffer.segment_size_bytes) and 'shards' (in spans.buffer.flusher.wait_produce) for the same shard identifier value. This prevents correct metric aggregation across flush stages \u2014 dashboards and alerts filtering by tag 'shard' will miss data tagged as 'shards' and vice versa.",
           "severity": "Medium",
           "category": "bug",
           "matched_candidate": "Inconsistent metric tag key: `\"shards\"` is used here while `\"shard\"` is used on the `flusher.produce` and `segment_size_bytes` metrics above. This will split metrics across two different tag keys in monitoring.",
@@ -438,7 +438,7 @@
           "reasoning": "The candidate identifies the exact same issue: processes created with the 'spawn' context are SpawnProcess, not subclasses of multiprocessing.Process, so the isinstance check always evaluates False and the intended process termination/killing does not occur."
         },
         {
-          "golden_comment": "Sleep in test_consumer.py won’t actually wait because time.sleep was monkeypatched above; consider restoring sleep or using a different sync to ensure the flusher has time to process.",
+          "golden_comment": "Sleep in test_consumer.py won\u2019t actually wait because time.sleep was monkeypatched above; consider restoring sleep or using a different sync to ensure the flusher has time to process.",
           "severity": "Medium",
           "category": "test_gap",
           "matched_candidate": "The added delay is a no-op because `test_basic` already monkeypatches `time.sleep` to `lambda _: None`, so it does not actually give the flusher thread time to run.",
@@ -624,7 +624,7 @@
           "category": "bug",
           "matched_candidate": "Upsampling check uses the outer `dataset` instead of `scoped_dataset`; the dashboard split path calls `_get_event_stats` with follow-up `discover` queries, so this can silently disable upsampled error counts there",
           "confidence": 0.97,
-          "reasoning": "Both comments identify the same bug: the upsampling eligibility check uses the outer `dataset` rather than `scoped_dataset`, which causes upsampling to be incorrectly skipped in the dashboard split path where queries run against `discover` while the original dataset is `metrics`. The candidate explicitly names `scoped_dataset`, the dashboard split path, and the follow-up `discover` queries—matching the golden comment's exact mechanism and consequence."
+          "reasoning": "Both comments identify the same bug: the upsampling eligibility check uses the outer `dataset` rather than `scoped_dataset`, which causes upsampling to be incorrectly skipped in the dashboard split path where queries run against `discover` while the original dataset is `metrics`. The candidate explicitly names `scoped_dataset`, the dashboard split path, and the follow-up `discover` queries\u2014matching the golden comment's exact mechanism and consequence."
         }
       ],
       "false_positives": [
@@ -634,7 +634,7 @@
       ],
       "false_negatives": [
         {
-          "golden_comment": "Using Python’s built-in hash() to build cache keys is non-deterministic across processes (hash randomization), so keys won’t match across workers and invalidate_upsampling_cache may fail to delete them. Use a deterministic serialization of project_ids for the cache key.",
+          "golden_comment": "Using Python\u2019s built-in hash() to build cache keys is non-deterministic across processes (hash randomization), so keys won\u2019t match across workers and invalidate_upsampling_cache may fail to delete them. Use a deterministic serialization of project_ids for the cache key.",
           "severity": "Low",
           "category": "data"
         }
@@ -1160,7 +1160,7 @@
           "reasoning": "Both comments identify the same bug: the before_validation callback calls self.host.sub!, which raises NoMethodError when self.host is nil, and suggest guarding against nil."
         },
         {
-          "golden_comment": "record_for_host compares lower(host) = ? but does not normalize the parameter’s case, so mixed‑case referer hosts may fail to match even though comparison intends to be case‑insensitive.",
+          "golden_comment": "record_for_host compares lower(host) = ? but does not normalize the parameter\u2019s case, so mixed\u2011case referer hosts may fail to match even though comparison intends to be case\u2011insensitive.",
           "severity": "Medium",
           "category": "bug",
           "matched_candidate": "The query lowercases the DB column with `lower(host)` but does not downcase the input parameter; call `.downcase` on `host` for a consistent comparison (app/models/embeddable_host.rb:17)",
@@ -1188,7 +1188,7 @@
           "category": "bug"
         },
         {
-          "golden_comment": "Because this migration inserts embeddable_hosts rows with raw SQL, any existing embeddable_hosts values that include http:// or /https:// or path segments won’t go through the EmbeddableHost model’s normalization, so the new host lookup (which compares only the bare host) may fail for migrated data. Consider ensuring that migrated hosts are normalized to the same format as newly created EmbeddableHost records so existing embedding configurations keep working.",
+          "golden_comment": "Because this migration inserts embeddable_hosts rows with raw SQL, any existing embeddable_hosts values that include http:// or /https:// or path segments won\u2019t go through the EmbeddableHost model\u2019s normalization, so the new host lookup (which compares only the bare host) may fail for migrated data. Consider ensuring that migrated hosts are normalized to the same format as newly created EmbeddableHost records so existing embedding configurations keep working.",
           "severity": "High",
           "category": "data"
         },
@@ -1225,7 +1225,7 @@
           "category": "style",
           "matched_candidate": "In app/assets/stylesheets/desktop/topic-post.scss, the dark-light-choose conversion swaps the light and dark lightness values, regressing the existing light-theme color instead of preserving it.",
           "confidence": 0.88,
-          "reasoning": "The candidate identifies the same core problem: the dark-light-choose conversion for the light theme in topic-post.scss swapped/changed the lightness values, regressing the existing light-theme color (the golden comment describes the same 30%→70% lightness inversion in .topic-meta-data h5 a). Different wording but same issue."
+          "reasoning": "The candidate identifies the same core problem: the dark-light-choose conversion for the light theme in topic-post.scss swapped/changed the lightness values, regressing the existing light-theme color (the golden comment describes the same 30%\u219270% lightness inversion in .topic-meta-data h5 a). Different wording but same issue."
         },
         {
           "golden_comment": "In topic-post.css the original code used $lightness: 70% but the replacement uses $lightness: 30% for the light theme. This makes the text significantly darker than intended.",
@@ -1646,7 +1646,7 @@
           "category": "concurrency",
           "matched_candidate": "retryCount is incremented using the stale in-memory value (reminder.retryCount + 1) instead of an atomic database operation, so concurrent or duplicate processing reads the same value and loses updates; use Prisma's atomic increment `retryCount: { increment: 1 }`",
           "confidence": 0.95,
-          "reasoning": "The candidate issue identifies the same bug as the golden comment: retryCount is incremented using the stale in-memory value (reminder.retryCount + 1), which causes lost updates under concurrency, and it recommends the same fix—an atomic Prisma increment (`retryCount: { increment: 1 }`). The candidate treats the same underlying issue with slightly different wording and does not explicitly mention the catch block, but the core concern and remediation match."
+          "reasoning": "The candidate issue identifies the same bug as the golden comment: retryCount is incremented using the stale in-memory value (reminder.retryCount + 1), which causes lost updates under concurrency, and it recommends the same fix\u2014an atomic Prisma increment (`retryCount: { increment: 1 }`). The candidate treats the same underlying issue with slightly different wording and does not explicitly mention the catch block, but the core concern and remediation match."
         },
         {
           "golden_comment": "The deletion logic in scheduleSMSReminders.ts incorrectly deletes non-SMS workflow reminders (e.g., Email, WhatsApp) that have retryCount > 1. This occurs because the retryCount condition within the OR clause for deletion lacks a method: WorkflowMethods.SMS filter, causing it to apply to all reminder types instead of only SMS reminders, which is the intended scope of this function.",
@@ -1729,7 +1729,7 @@
           "reasoning": "The candidate identifies the same underlying bug: in the credential-sync path, the refresh helper returns a raw Fetch Response rather than the expected response/token object, causing runtime errors when callers read `.data`. The specific caller (Zoho CRM) differs from the golden's examples (Google/Hubspot), but it is the same root-cause mismatch between the sync-enabled return type and caller expectations."
         },
         {
-          "golden_comment": "When the sync endpoint path is used, res is a fetch Response and has no .data; res?.data will be undefined and token.access_token will throw at runtime. This relies on a consistent return shape from refreshOAuthTokens, which isn’t guaranteed currently.",
+          "golden_comment": "When the sync endpoint path is used, res is a fetch Response and has no .data; res?.data will be undefined and token.access_token will throw at runtime. This relies on a consistent return shape from refreshOAuthTokens, which isn\u2019t guaranteed currently.",
           "severity": "High",
           "category": "bug",
           "matched_candidate": "Normalize the `refreshOAuthTokens` result before reading `.data`; the credential-sync path returns a Fetch `Response`, not an Axios response, at packages/app-store/zohocrm/lib/CalendarService.ts:204.",
@@ -1790,7 +1790,7 @@
           "golden_comment": "Asynchronous functions deleteScheduledEmailReminder and deleteScheduledSMSReminder are called without await inside forEach loops. This occurs during booking rescheduling/cancellation, and workflow/workflow step deletion/updates. Consequently, scheduled workflow reminders may not be reliably cancelled, potentially leaving them active.",
           "severity": "Medium",
           "category": "concurrency",
-          "matched_candidate": "handleNewBooking.ts: deleteScheduledEmailReminder and deleteScheduledSMSReminder are async but called inside .forEach() without await, so reminder deletions are fire-and-forget and failures escape the try/catch — use Promise.all with .map()",
+          "matched_candidate": "handleNewBooking.ts: deleteScheduledEmailReminder and deleteScheduledSMSReminder are async but called inside .forEach() without await, so reminder deletions are fire-and-forget and failures escape the try/catch \u2014 use Promise.all with .map()",
           "confidence": 0.95,
           "reasoning": "Candidate identifies the same core bug: deleteScheduledEmailReminder and deleteScheduledSMSReminder are async and invoked inside forEach without await, causing fire-and-forget deletions. Different wording and file context, but semantic match."
         },
@@ -1798,7 +1798,7 @@
           "golden_comment": "When immediateDelete is true, the deleteScheduledEmailReminder function cancels the SendGrid email but fails to delete the corresponding WorkflowReminder record from the database. This creates orphaned database entries and is inconsistent with the immediateDelete: false path, which marks the record as cancelled. The SendGrid DELETE API call is also omitted in this path.",
           "severity": "High",
           "category": "data",
-          "matched_candidate": "emailReminderManager.ts: when immediateDelete is true, the function cancels the SendGrid scheduled send but returns without deleting or marking the workflowReminder DB record as cancelled, leaving stale/dangling rows — add prisma.workflowReminder.delete or update cancelled: true",
+          "matched_candidate": "emailReminderManager.ts: when immediateDelete is true, the function cancels the SendGrid scheduled send but returns without deleting or marking the workflowReminder DB record as cancelled, leaving stale/dangling rows \u2014 add prisma.workflowReminder.delete or update cancelled: true",
           "confidence": 0.96,
           "reasoning": "The candidate identifies the same core bug: in the immediateDelete true path, the database WorkflowReminder record is neither deleted nor marked cancelled, leaving stale/orphaned DB entries and diverging from the alternative path. It suggests the same fixes (delete or mark cancelled)."
         }
@@ -1995,7 +1995,7 @@
           "category": "bug"
         },
         {
-          "golden_comment": "The Calendar interface now requires createEvent(event, credentialId), but some implementations (e.g., Lark/Office365) still declare createEvent(event) only—this breaks the interface contract (also applies to other locations in the PR).",
+          "golden_comment": "The Calendar interface now requires createEvent(event, credentialId), but some implementations (e.g., Lark/Office365) still declare createEvent(event) only\u2014this breaks the interface contract (also applies to other locations in the PR).",
           "severity": "Low",
           "category": "api"
         },
@@ -2025,7 +2025,7 @@
           "golden_comment": "Consider adding try-catch around the await to handle import failures gracefully",
           "severity": "Low",
           "category": "speculative",
-          "matched_candidate": "packages/core/CalendarManager.ts:233 — The awaited getCalendar call has no error handling; a rejected import bubbles out of createEvent without recovery or logging.",
+          "matched_candidate": "packages/core/CalendarManager.ts:233 \u2014 The awaited getCalendar call has no error handling; a rejected import bubbles out of createEvent without recovery or logging.",
           "confidence": 0.97,
           "reasoning": "Both comments identify missing error handling around an awaited import/getCalendar call, specifically requesting try-catch or graceful handling of import failures."
         },
@@ -2033,7 +2033,7 @@
           "golden_comment": "The code uses forEach with async callbacks, which causes asynchronous operations (e.g., calendar/video event deletions, payment refunds) to run concurrently without being awaited. This 'fire-and-forget' behavior leads to unhandled promise rejections, race conditions, and incomplete cleanup, as surrounding try-catch blocks cannot properly handle errors from these unawaited promises. Replace forEach with for...of loops or Promise.all() with map() to ensure proper sequential execution and error handling.",
           "severity": "Critical",
           "category": "concurrency",
-          "matched_candidate": "packages/app-store/wipemycalother/lib/reschedule.ts:125 — forEach doesn't await its async callbacks, so calendar/video deletions run in the background and their errors bypass the surrounding try/catch; use Promise.all with map and await.",
+          "matched_candidate": "packages/app-store/wipemycalother/lib/reschedule.ts:125 \u2014 forEach doesn't await its async callbacks, so calendar/video deletions run in the background and their errors bypass the surrounding try/catch; use Promise.all with map and await.",
           "confidence": 0.97,
           "reasoning": "The candidate issue describes the exact same problem as the golden comment: forEach used with async callbacks causing unawaited background deletions, errors bypassing the surrounding try/catch, and recommends Promise.all with map. Same line/file area, same bug."
         }
@@ -2049,6 +2049,246 @@
       "errors_count": 0,
       "precision": 0.16666666666666666,
       "recall": 1.0,
+      "tool": "cubic-v2"
+    }
+  },
+  "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/1": {
+    "cubic-v2": {
+      "skipped": false,
+      "true_positives": [
+        {
+          "golden_comment": "The OptimizedCursorPaginator in organization_auditlogs.py attempts to use negative slice offsets on Django querysets, but Django querysets do not support negative slicing and will raise an AssertionError.",
+          "severity": "High",
+          "category": "bug",
+          "matched_candidate": "Django QuerySets do not support negative indexing; when `enable_advanced_features` is True and `cursor.offset < 0`, the slicing code raises an `AssertionError` at runtime, so the feature must be removed or reimplemented without negative QuerySet slicing.",
+          "confidence": 0.98,
+          "reasoning": "Both comments identify the same bug: Django QuerySets do not support negative slicing, so OptimizedCursorPaginator's negative offset slicing raises an AssertionError at runtime. The candidate adds context about the enable_advanced_features flag and cursor.offset < 0, but the underlying issue is identical."
+        },
+        {
+          "golden_comment": "When requests are authenticated with API keys or org auth tokens (which have user_id=None), organization_context.member is None. Line 71 attempts to access organization_context.member.has_global_access without checking if member is None, causing an AttributeError crash when optimized_pagination=true is used, even though the request passed all permission checks with valid org:write scope.",
+          "severity": "High",
+          "category": "bug",
+          "matched_candidate": "`organization_context.member` can be `None` when a non-superuser has no membership in the organization, so accessing `.has_global_access` raises `AttributeError`; guard against the `None` case.",
+          "confidence": 0.9,
+          "reasoning": "The candidate identifies the exact same bug: organization_context.member can be None, and accessing .has_global_access without a None guard raises AttributeError. Although the trigger condition is described slightly differently (non-superuser without org membership vs. API-key/org-token auth with user_id=None), both point to the same missing None check on member before .has_global_access."
+        },
+        {
+          "golden_comment": "get_item_key assumes a numeric key, but the paginator is used with order_by=-datetime in the audit logs endpoint; calling math.floor/ceil on a datetime will raise a TypeError.",
+          "severity": "High",
+          "category": "bug",
+          "matched_candidate": "`OptimizedCursorPaginator.get_item_key` applies `math.floor`/`math.ceil` directly to the raw attribute value; when paginating by `\"-datetime\"` the value is a `datetime` object, causing `TypeError` instead of converting to a float timestamp as `DateTimePaginator` does.",
+          "confidence": 0.98,
+          "reasoning": "Both comments identify that get_item_key applies math.floor/ceil to a raw datetime value when paginating by '-datetime', causing a TypeError instead of converting to a timestamp. The candidate explicitly states the same root cause and failure mode as the golden comment."
+        }
+      ],
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "golden_comment": "Importing non-existent OptimizedCursorPaginator",
+          "severity": "Low",
+          "category": "bug"
+        }
+      ],
+      "errors": [],
+      "total_candidates": 4,
+      "total_golden": 4,
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "errors_count": 0,
+      "precision": 0.75,
+      "recall": 0.75,
+      "tool": "cubic-v2"
+    }
+  },
+  "https://github.com/grafana/grafana/pull/97529": {
+    "cubic-v2": {
+      "skipped": false,
+      "true_positives": [
+        {
+          "golden_comment": "A race condition in BuildIndex allows multiple goroutines to concurrently build the same expensive index for the same key. This is caused by moving the b.cacheMu lock from protecting the entire function to only protecting the final cache assignment. ",
+          "severity": "High",
+          "category": "concurrency",
+          "matched_candidate": "Removing the broad lock allows concurrent `BuildIndex` calls for the same key to race: two goroutines can simultaneously build the same index (calling `bleve.New` on the same directory path for file-backed indices, risking I/O errors or corruption), and the second writer silently overwrites the first. Consider a per-key lock or check-before-build pattern (e.g., `sync.Map` of in-flight keys) to prevent duplicate concurrent builds for the same `NamespacedResource`.",
+          "confidence": 0.98,
+          "reasoning": "The candidate directly identifies the same race condition: removing the broad lock allows concurrent BuildIndex calls for the same key to build the index simultaneously and overwrite each other's result. This matches the golden comment's concern about duplicate concurrent index builds due to narrowing cacheMu's scope."
+        },
+        {
+          "golden_comment": "Calling s.search.TotalDocs() here may race with concurrent index creation: TotalDocs iterates b.cache without synchronization, and the event watcher goroutine started just above could trigger BuildIndex writes concurrently, potentially causing a concurrent map read/write panic.",
+          "severity": "High",
+          "category": "concurrency",
+          "matched_candidate": "`TotalDocs()` iterates `b.cache` without acquiring `b.cacheMu.RLock()`, while `BuildIndex` concurrently writes to the map under `cacheMu.Lock()` \u2014 in Go this is a fatal race causing a runtime panic (\"concurrent map read and map write\"); `TotalDocs` must hold the read lock while iterating the map.",
+          "confidence": 0.97,
+          "reasoning": "Both the golden and candidate identify the same core bug: TotalDocs iterates b.cache without synchronization while BuildIndex can concurrently write to the map, risking a concurrent map read/write panic. The candidate even names the missing RLock/cacheMu distinction explicitly, which is the same issue described in the golden comment."
+        }
+      ],
+      "false_positives": [
+        {
+          "candidate": "Removing per-request `Init()` checks means `Stop()` no longer blocks later RPCs; the server can still serve requests after shutdown starts."
+        },
+        {
+          "candidate": "Skipping the integration test for postgres removes coverage for the storage-server startup and `/metrics` path on a supported backend, hiding regressions instead of fixing the Drone-specific failure."
+        }
+      ],
+      "false_negatives": [],
+      "errors": [],
+      "total_candidates": 4,
+      "total_golden": 2,
+      "tp": 2,
+      "fp": 2,
+      "fn": 0,
+      "errors_count": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "tool": "cubic-v2"
+    }
+  },
+  "https://github.com/getsentry/sentry/pull/80168": {
+    "cubic-v2": {
+      "skipped": false,
+      "true_positives": [
+        {
+          "golden_comment": "MetricAlertDetectorHandler inherits from StatefulDetectorHandler but only contains pass, failing to implement its required abstract methods: counter_names (property), get_dedupe_value(), get_group_key_values(), and build_occurrence_and_event_data(). This will cause a TypeError at runtime when the class is instantiated.",
+          "severity": "High",
+          "category": "api",
+          "matched_candidate": "`MetricAlertDetectorHandler` inherits from `StatefulDetectorHandler` but does not implement its four abstract methods (`counter_names`, `get_dedupe_value`, `get_group_key_values`, `build_occurrence_and_event_data`), so the class remains abstract and raises `TypeError` at instantiation",
+          "confidence": 0.99,
+          "reasoning": "The candidate issue identifies the exact same bug as the golden comment: MetricAlertDetectorHandler inherits from StatefulDetectorHandler but fails to implement the four abstract methods (counter_names, get_dedupe_value, get_group_key_values, build_occurrence_and_event_data), causing a TypeError at instantiation. The wording is nearly identical and semantically equivalent."
+        },
+        {
+          "golden_comment": "Docstring says this returns a list of DetectorEvaluationResult, but the method now returns a dict keyed by DetectorGroupKey. Consider updating the docstring to match the new return type.",
+          "severity": "Low",
+          "category": "doc_defect",
+          "matched_candidate": "The `evaluate()` docstring in `StatefulDetectorHandler` still says it returns a list of `DetectorEvaluationResult`, but the method now returns `dict[DetectorGroupKey, DetectorEvaluationResult]`",
+          "confidence": 1.0,
+          "reasoning": "The candidate identifies the exact same issue: the evaluate() docstring in StatefulDetectorHandler still describes a list of DetectorEvaluationResult, but the method now returns a dict keyed by DetectorGroupKey. Semantically identical to the golden comment."
+        },
+        {
+          "golden_comment": "Wrong value `6` passed for `group_2` occurrence \u2014 the data packet specifies `\"group_2\": 10`. Should be `10` to accurately reflect the test scenario, which will ensure the test produces the correct occurrence data.",
+          "severity": "Medium",
+          "category": "test_gap",
+          "matched_candidate": "The expected occurrence in `test_detector.py` is built with the wrong group key/value, letting the test pass without validating the new hook inputs",
+          "confidence": 0.85,
+          "reasoning": "Both identify the same defect: the expected occurrence in test_detector.py uses an incorrect group_2 value (6 instead of 10), causing the test to not properly validate the hook inputs. The candidate's wording about 'wrong group key/value' in the expected occurrence corresponds directly to the golden comment's specific value mismatch."
+        }
+      ],
+      "false_positives": [
+        {
+          "candidate": "The `assert_has_calls` assertion in `test_detector.py` allows extra Kafka publishes, so the test no longer catches duplicate occurrence production"
+        }
+      ],
+      "false_negatives": [],
+      "errors": [],
+      "total_candidates": 4,
+      "total_golden": 3,
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "errors_count": 0,
+      "precision": 0.75,
+      "recall": 1.0,
+      "tool": "cubic-v2"
+    }
+  },
+  "https://github.com/getsentry/sentry/pull/80528": {
+    "cubic-v2": {
+      "skipped": false,
+      "true_positives": [
+        {
+          "golden_comment": "The function modifies the config variable to include display values but then returns the original monitor.config instead of the modified version.",
+          "severity": "High",
+          "category": "bug",
+          "matched_candidate": "In incident_occurrence.py, the return dict uses monitor_environment.monitor.config instead of the updated local config, losing the schedule_type transformation",
+          "confidence": 0.95,
+          "reasoning": "Both point to the same bug: the function updates a local config variable but the return dict uses the original monitor.config, discarding the modification. The candidate adds specific detail (schedule_type transformation, filename) but identifies the same underlying issue."
+        },
+        {
+          "golden_comment": "The code fetches MonitorCheckIn objects by ID when the required data already exists in previous_checkins. This creates an unnecessary database query.",
+          "severity": "Low",
+          "category": "perf",
+          "matched_candidate": "In incident_occurrence.py, the failed_checkin: MonitorCheckIn parameter forces callers to re-query MonitorCheckIn objects even though previous_checkins already contains the needed data; consider passing monitor_environment and trace_id directly",
+          "confidence": 0.95,
+          "reasoning": "Both comments identify the same underlying issue: passing/fetching a full MonitorCheckIn object causes an unnecessary database query even though the required data is already available in previous_checkins. The candidate's suggestion to pass monitor_environment and trace_id directly is essentially the same fix direction."
+        }
+      ],
+      "false_positives": [
+        {
+          "candidate": "In incidents.py, the incident should require at least failure_issue_threshold check-ins before opening"
+        }
+      ],
+      "false_negatives": [],
+      "errors": [],
+      "total_candidates": 3,
+      "total_golden": 2,
+      "tp": 2,
+      "fp": 1,
+      "fn": 0,
+      "errors_count": 0,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "tool": "cubic-v2"
+    }
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/8": {
+    "cubic-v2": {
+      "skipped": false,
+      "true_positives": [
+        {
+          "golden_comment": " The findMembers() call is now asynchronous and unhandled. The controller may not have member data immediately available, creating a race condition.",
+          "severity": "High",
+          "category": "concurrency",
+          "matched_candidate": "`findMembers()` is called without awaiting its result, causing a race condition where the template may render before members are loaded; return the promise from `setupController` or move the async call to `afterModel`/`beforeModel`",
+          "confidence": 0.98,
+          "reasoning": "Both identify that `findMembers()` is now asynchronous and called without awaiting/handling its result, causing a race condition where member data may not be available when the template renders. The candidate mirrors the golden concern precisely, adding a suggested fix."
+        },
+        {
+          "golden_comment": "In the next action, capping the next offset at user_count can produce an empty page (e.g., total equal to limit results in offset == total, showing 2/2 with no members). This can cause confusing UX on the last page.",
+          "severity": "Medium",
+          "category": "bug",
+          "matched_candidate": "`totalPages` is off by one when `user_count` is an exact multiple of `limit`, showing an extra page; should use `Math.ceil`",
+          "confidence": 0.85,
+          "reasoning": "Both describe the same pagination off-by-one issue: when user_count is an exact multiple of limit, the UI produces an extra empty page at the end. The candidate frames it as totalPages using floor instead of Math.ceil, while the golden frames it as the next offset reaching user_count, but they point to the same underlying bug."
+        },
+        {
+          "golden_comment": "The `totalPages` calculation using `Math.floor(user_count / limit) + 1` produces an extra page when `user_count` is an exact multiple of `limit`, leading to incorrect pagination. For example, with 100 users and a limit of 50, it reports 3 pages instead of 2, allowing navigation to an empty page.",
+          "severity": "Medium",
+          "category": "bug",
+          "matched_candidate": "`totalPages` is off by one when `user_count` is an exact multiple of `limit`, showing an extra page; should use `Math.ceil`",
+          "confidence": 0.99,
+          "reasoning": "Both identify the same off-by-one pagination bug: using Math.floor(user_count / limit) + 1 yields an extra page when user_count is an exact multiple of limit, and the fix is Math.ceil. Candidate is a concise semantic match."
+        }
+      ],
+      "false_positives": [
+        {
+          "candidate": "The item-view template `group_member.hbs` references `member`, but that alias is unavailable inside a separate `itemView` template, so the row renders with missing member data and clicking remove can throw when the controller calls `member.get(...)`"
+        }
+      ],
+      "false_negatives": [
+        {
+          "golden_comment": "The remove_member test uses xhr :put to call the remove_member action, but the route defines delete 'members' => 'groups#remove_member' requiring DELETE method.",
+          "severity": "Medium",
+          "category": "api"
+        },
+        {
+          "golden_comment": "Expected to return a value at the end of function - code paths without explicit returns will return undefined",
+          "severity": "Medium",
+          "category": "bug"
+        },
+        {
+          "golden_comment": "The route provides the group's ID in params[:id], but the code attempts to read it from params[:group_id], causing the action to fail. This results in a broken feature when trying to access group memberships.",
+          "severity": "High",
+          "category": "bug"
+        }
+      ],
+      "errors": [],
+      "total_candidates": 3,
+      "total_golden": 6,
+      "tp": 3,
+      "fp": 1,
+      "fn": 3,
+      "errors_count": 0,
+      "precision": 1.0,
+      "recall": 0.5,
       "tool": "cubic-v2"
     }
   }
