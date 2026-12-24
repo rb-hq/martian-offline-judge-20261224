@@ -1,0 +1,1192 @@
+{
+  "https://github.com/keycloak/keycloak/pull/38446": {
+    "greptile-v4-1": [
+      {
+        "text": "RecoveryAuthnCodeInputLoginBean calls credentialModelOpt.get() without checking Optional presence, so an empty Optional throws NoSuchElementException and surfaces as a 500 error instead of a graceful redirect/error page.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Test config alias \"delayed-suthenticator-config\" contains a typo; \"suthenticator\" should be \"authenticator\".",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "BackwardsCompatibilityUserStorage.getCredentials creates a new recovery-code credential without preserving the stored credential ID, so later removeStoredCredentialById uses a mismatched ID and silently fails to remove stale credentials.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/36880": {
+    "greptile-v4-1": [
+      {
+        "text": "In ClientPermissionsV2.hasPermission(ClientModel, String), the result of getResourceTypeResource(session, server, CLIENTS_RESOURCE_TYPE) is passed directly to findByResource(server, resource) with no null guard; if the \"Clients\" wildcard resource is absent, this throws a NullPointerException (unlike the sibling hasPermission(String scope) method, which returns false on null).",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Dead code: the private getEvaluationContext method in ClientPermissionsV2 has no callers within the class (both canExchangeTo methods throw UnsupportedOperationException); it should be removed or documented as reserved for future token-exchange work.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "AdminPermissionsSchema.getResourceName does not handle the CLIENTS resource type: unlike the USERS branch it falls through to resource.getDisplayName(), which is null for individually-created client resources, producing null/UUID display names; a CLIENTS branch returning \"All clients\" for the wildcard and the client ID for individual resources should be added.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/37429": {
+    "greptile-v4-1": [
+      {
+        "text": "StringIndexOutOfBoundsException in diagnostic substring calculation: when start + end >= value.length(), value.substring(start, value.length() - end) throws because the end index is less than start, crashing the Maven goal instead of reporting the HTML violation (e.g. value=\"ab\", sanitized=\"aab\" → substring(1, 0))",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "verifySafeHtml throws RuntimeException on I/O failure while verify() only catches IOException, so the unchecked exception propagates through the Mojo with a confusing stack trace instead of a clean MojoExecutionException; it should declare throws MojoExecutionException and propagate accordingly",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "POLICY_SOME_HTML, POLICY_NO_HTML, and HTML_TAGS are declared as instance fields, allocating a new HtmlPolicyBuilder, PolicyFactory, and Pattern per VerifyMessageProperties instance; they are stateless and should be static final",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "PropertyResourceBundle reads properties with ISO-8859-1 encoding, but several changed locale files (Arabic, Ukrainian, Chinese, etc.) contain raw UTF-8 characters, causing garbled content or false positives when multi-byte sequences byte-align with '<' or '>'; use InputStreamReader with StandardCharsets.UTF_8 for both readers",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Typo in method name: santizeAnchors should be sanitizeAnchors",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/37634": {
+    "greptile-v4-1": [
+      {
+        "text": "AccessTokenContext constructor validates grantType twice via requireNonNull and never validates rawTokenId, allowing a null rawTokenId to silently produce corrupted token IDs such as `onrtac:null`",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "AssertEvents.isAccessTokenId() has an inverted condition (missing `!`), so it returns false for the expected token shortcut and accepts any wrong grant type",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "AssertEvents.isAccessTokenId() uses an off-by-one substring range `(3,5)` instead of `(4,6)`, extracting the wrong characters rather than the full 2-character grant shortcut",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/36882": {
+    "greptile-v4-1": [
+      {
+        "text": "`--features=rolling-updates` is hardcoded in the `updatecompatibility` doc macro in `docs/guides/templates/kc.adoc`; it will become stale when the feature is promoted to stable and should be removed or made conditional on preview status.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`operator/scripts/Dockerfile-custom-image` hardcodes `--features=rolling-updates`, which will need removal when the feature graduates from preview.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`UpgradeTest.createInitialDeployment` enables `ROLLING_UPDATES` only after the `updateStrategy == null` early return, so null-strategy test cases do not set the feature and could break if the operator adds a feature guard.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/getsentry/sentry/pull/93824": {
+    "greptile-v4-1": [
+      {
+        "text": "Process leak when shutdown deadline is exceeded: in `SpanFlusher.join`, if the deadline expires mid-loop, the outer `for` loop breaks and `process.terminate()` is never called for remaining processes, leaving subprocesses running after shutdown and potentially producing duplicate segments.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Dead method `_create_process_for_shard`: the single-shard restart helper is defined but never called, since `_ensure_processes_alive` calls `_create_process_for_shards` directly; it appears to be a refactoring leftover and should be removed.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/keycloak-greptile/pull/1": {
+    "greptile-v4-1": [
+      {
+        "text": "`UsernameForm.java` calls `isConditionalPasskeysEnabled()` with no arguments, but the only definition is `isConditionalPasskeysEnabled(UserModel user)`, causing a compilation error",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "In `UsernamePasswordForm.authenticate()`, `fillContextForm` is now gated on `user != null`, so passkeys are not initialized for anonymous initial-login requests, regressing the conditional-UI passkey flow",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "In `UsernamePasswordForm.challenge()`, the new `isConditionalPasskeysEnabled(context.getUser())` guard is the inverse of the original `user == null` condition, so passkeys are no longer shown on login-page errors for anonymous users",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/37038": {
+    "greptile-v4-1": [
+      {
+        "text": "GroupPermissionsV2.getGroupIdsWithViewPermission() passes groupResource.getId() to hasPermission() and adds it to granted, but hasPermission() looks up resources by name (the group ID). This causes the lookup to return null, silently falling back to the all-groups resource and ignoring per-group VIEW_MEMBERS/MANAGE_MEMBERS policies, while also returning authorization-resource UUIDs instead of group IDs. Use groupResource.getName() in both places.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "GroupPermissionsV2.canManage() includes AdminPermissionsSchema.VIEW in the scope check, so callers with only view permission on the all-groups resource can also create or modify groups. Restrict canManage() to MANAGE scope and use a separate read-path check for view access.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Duplicate semicolon at the end of the topGroup field declaration in GroupResourceTypeEvaluationTest.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/40940": {
+    "greptile-v4-1": [
+      {
+        "text": "The test's reader thread is not joined before `assertThat`, so exceptions caught in its final iteration can occur after the assertion snapshot and cause a false negative.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The variable name `groupUuuids` is misspelled and should be `groupUuids`.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Three `getSubGroupsStream` overloads in `GroupAdapter` call `modelSupplier.get()` without a null check, so they can still throw an NPE when a group is concurrently deleted.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/33832": {
+    "greptile-v4-1": [
+      {
+        "text": "Lines 114–115 in AuthzClientCryptoProvider create ASN1Encoder instances, call write(), and discard the result; the actual encoding happens in the writeDerSeq call on line 117, so these lines are dead code and can be removed.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The debug log loop always appends \", \" after the last provider name, leaving a trailing comma and space in the message.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "logger.debugf(builder.toString()) passes the built string as a format pattern, which could throw MissingFormatArgumentException if any class name contains '%'; use an explicit format argument instead.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "CryptoIntegration.init uses AuthzClient.class.getClassLoader(), which may not see the crypto service-provider JAR in custom or modular class-loading environments; consider using Thread.currentThread().getContextClassLoader() for consistency and broader compatibility.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/5": {
+    "greptile-v4-1": [
+      {
+        "text": "In fetch_error_details, zip(error_ids, events.values()) pairs error IDs with wrong event payloads when nodestore cache partially hits, because get_multi appends cached results after uncached ones (items.update(cache_items)) breaking order; look up each event by its corresponding node_id instead.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/getsentry/sentry/pull/80528": {
+    "greptile-v4-1": [
+      {
+        "text": "`config` is copied and modified with the human-readable `schedule_type`, but the return dict uses `monitor_environment.monitor.config` instead of `config`, silently discarding the conversion.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Docstring typo: \"humam readible\" should be \"human readable\".",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/getsentry/sentry/pull/80168": {
+    "greptile-v4-1": [
+      {
+        "text": "MetricAlertDetectorHandler subclasses StatefulDetectorHandler without implementing its four abstract methods (counter_names, get_dedupe_value, get_group_key_values, build_occurrence_and_event_data), so instantiating it via group_type.detector_handler(self) raises TypeError at runtime for MetricAlertFire detectors",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "TestEvaluateGroupKeyValue.test_dedupe calls build_mock_occurrence_and_event with \"val1\" while evaluate_group_key_value is called with expected_result.group_key (\"group_key\"), producing mismatched fingerprints and a failing equality assertion",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The evaluate() docstring in detector.py still describes the return value as a list of DetectorEvaluationResult, but the method now returns a dict[DetectorGroupKey, DetectorEvaluationResult]",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/97529": {
+    "greptile-v4-1": [
+      {
+        "text": "Removing the global `cacheMu` lock in `BuildIndex` exposes a TOCTOU in `getOrCreateIndex`: two concurrent search requests for the same uncached, file-based namespace both call `BuildIndex`, and the second `bleve.New(dir, mapper)` fails on the already-existing directory, causing the search request to error (needs singleflight/per-key mutex keyed on `key`).",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The Postgres integration test is permanently skipped in CI with a TODO, leaving the postgres code path completely uncovered by automated tests, particularly for the PR's eager `Init` change.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`TotalDocs()` iterates `b.cache` without holding `cacheMu`, creating a data race with concurrent `BuildIndex`/`GetIndex` map writes, e.g. during Prometheus scrapes via `BleveIndexMetrics.Collect`; needs `cacheMu.RLock()`/`RUnlock()` around the loop.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/1": {
+    "greptile-v4-1": [
+      {
+        "text": "OptimizedCursorPaginator.get_item_key applies math.floor()/math.ceil() directly to datetime values, raising TypeError on every paginated request through the optimized path; it should convert the datetime to a timestamp first like DateTimePaginator.get_item_key.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "OptimizedCursorPaginator's negative-offset pagination approach slices a Django QuerySet with a negative index, which raises AssertionError because Django ORM does not support negative slicing; reverse pagination should invert ORDER BY and re-reverse results in Python.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "OptimizedCursorPaginator.value_from_cursor returns a raw integer cursor value instead of converting it back to a datetime, causing the SQL WHERE comparison against a datetime column to use a mismatched type.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Accessing organization_context.member.has_global_access can raise AttributeError when organization_context.member is None for non-superuser requests; this can block the entire audit log endpoint.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The PR silently removes date-range filtering support (statsPeriod, start, and end query parameters), so existing callers relying on those filters now receive unrestricted audit log results.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/getsentry/sentry/pull/77754": {
+    "greptile-v4-1": [
+      {
+        "text": "In AssignmentSource, `queued: datetime = timezone.now()` evaluates timezone.now() once at module load time, so all instances created without an explicit queued value share the same stale timestamp; it should use `field(default_factory=timezone.now)`.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The `assignment_source` parameter added to the `sync_status_outbound` abstract method is never passed by the `sync_status_outbound` task and has no effect, making it unused dead code; it should either be removed or documented with a TODO clarifying intent.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/103633": {
+    "greptile-v4-1": [
+      {
+        "text": "Cache key collision in userPermDenialCacheKey: name and parent are concatenated with a bare `_` separator, so UIDs containing underscores can produce identical keys for different (name, parent) pairs and cause false denial-cache hits that block legitimate access for up to 30 seconds.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Metrics double-count cache misses: when getCachedIdentityPermissions returns a valid entry but checkPermission returns !allowed, the code still increments permissionCacheUsage(\"false\", ...) at line 137, reporting a cache hit as a cache miss and inflating the false-miss counter.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Stale denial cache on permission grant: after a user is denied, permDenialCache continues blocking access for up to shortCacheTTL (30s) even if an admin subsequently grants the permission, because the DB is not re-queried while the denial entry exists; this trade-off should be documented if accepted.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/getsentry/sentry/pull/95633": {
+    "greptile-v4-1": [
+      {
+        "text": "`decode_payload` asserts `not isinstance(payload, FilteredPayload)`, but `SimpleQueueProcessingStrategy` expects filtered payloads to return `None`; in `thread-queue-parallel` mode this raises `AssertionError`, gets swallowed, logs a spurious error, and commits the offset while silently discarding the record. It should return `None` for `FilteredPayload` instead.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`wait_until_empty` only checks `qsize()`, which counts queued items but not items actively being processed by workers; the queue can appear empty while work is still in flight, so shutdown or other callers may proceed before `complete_offset` runs and leave offsets uncommitted. It should use the `OffsetTracker`'s outstanding counts as the true completion signal.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The `strategy_processing_mode` `Literal` type in `tests/sentry/uptime/consumers/test_results_consumer.py` was not updated to include `\"thread-queue-parallel\"`, so subclasses using the new mode would fail type checking.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/3": {
+    "greptile-v4-1": [
+      {
+        "text": "Python's built-in hash() uses a per-process random seed (PYTHONHASHSEED), so the cache key in is_errors_query_for_error_upsampled_projects differs across worker processes, causing cache misses that defeat the shared cache optimization",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "invalidate_upsampling_cache also uses non-deterministic hash() to build the key, so cache invalidation from a different worker won't clear the actual key, making invalidation a silent no-op",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "is_errors_query_for_error_upsampled_projects uses the outer closure variable `dataset` instead of the actual `scoped_dataset` passed to _get_event_stats, causing incorrect upsampling in dashboard widget split paths (applying upsampling to transaction data or skipping it for error data)",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "transform_query_columns_for_error_upsampling only matches the bare string \"count()\" and always emits \"upsampled_count() as count\", ignoring any existing column alias and silently not applying upsampling when an aliased count is passed",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/sentry-greptile/pull/2": {
+    "greptile-v4-1": [
+      {
+        "text": "OptimizedCursorPaginator passes user-controlled negative cursor.offset directly into Django queryset slicing, raising AssertionError: Negative indexing is not supported and causing a 500 error for eligible admins.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "organization_context.member.has_global_access raises AttributeError when organization_context.member is None, which occurs for superusers who are not explicit members of the organization.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "In src/sentry/scripts/spans/add-buffer.lua, the header comment still documents payload as the first ARGV parameter, but payload was removed and ARGV[1] is now is_root_span; the documentation is stale.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "SpansBuffer accepts max_segment_spans (default 1001), but the eviction threshold is hardcoded as 1000 in add-buffer.lua, making the parameter dead code and creating a confusing off-by-one mismatch.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/90939": {
+    "greptile-v4-1": [
+      {
+        "text": "Write-lock path in GetWebAssets never re-checks entryPointAssetsCache after acquiring the lock, so concurrent goroutines that all observed nil will each queue for the write lock and redundantly reload assets from disk/CDN",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/getsentry/sentry/pull/67876": {
+    "greptile-v4-1": [
+      {
+        "text": "`integration.metadata[\"sender\"][\"login\"]` uses unguarded dict access and will raise an unhandled `KeyError` when `sender` is absent from metadata, causing a 500 for pre-existing or non-webhook integrations.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The `get_user_info` call can raise an uncaught `HTTPError` (e.g., 401, 429 rate limit, or 5xx) because `raise_for_status()` is called internally, causing the request to 500 instead of rendering the graceful error page.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/94942": {
+    "greptile-v4-1": [
+      {
+        "text": "`enableSqlExpressions` in pkg/expr/reader.go has dead-code logic where both branches return `false`, so the feature flag is never consulted; the misleading inverted check (`!IsEnabledGlobally`) and variable name make it look like a bug and risk a future developer \"fixing\" it and re-enabling the RCE/LFI vulnerability. It should be simplified to a plain `return false` with an explanatory security comment.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/80329": {
+    "greptile-v4-1": [
+      {
+        "text": "Successful cleanup batches log informational messages at error level (including count-based and orphan-tag paths), flooding error logs and emitting an `err` field as `nil`; these should use `Debug`/`Info` and only include `err` when non-nil.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Cleanup ticker interval was changed from 10 minutes to 1 minute while the cleanup timeout remains 9 minutes, causing overlapping cleanup sweeps and roughly 10× increased database load.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Batch log calls include the full `ids` slice, which can contain up to tens of thousands of int64 values and produce excessively large log entries in production.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/keycloak/keycloak/pull/32918": {
+    "greptile-v4-1": [
+      {
+        "text": "Potential NullPointerException in remove() when the alias is not found: storedIdp can be null, but registerIDPInvalidation(storedIdp) is called unconditionally and immediately dereferences it via getInternalId().",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "registerIDPLoginInvalidationOnUpdate calls getLoginPredicate() four times per invocation, rebuilding the composed predicate each time instead of caching it in a local variable.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "removeAll() does not invalidate the login cache keys (IDP_LOGIN_SUFFIX / cacheKeyForLogin for each FetchMode), leaving potentially stale login-cache entries after realm deletion.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/9": {
+    "greptile-v4-1": [
+      {
+        "text": "`ensure_loaded!` is only invoked from `set_locale` in the controller, so background jobs, mailers, and rake tasks that set `I18n.locale` and call `I18n.t` won't have fallback locales loaded, causing `I18n::Backend::Fallbacks` to silently find nothing for unloaded locales.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`FallbackLocaleList#[]` always recomputes dynamically and ignores data written via `[]=`, so documented per-locale custom fallback registrations like `I18n.fallbacks[:fr] = [:fr, :en]` are silently discarded.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/106778": {
+    "greptile-v4-1": [
+      {
+        "text": "Missing React `key` prop on `GrafanaRuleListItem` in the 'grafana' branch of FilterView.tsx (line 157); the destructured `key` variable is never forwarded, unlike sibling branches, so React cannot correctly reconcile streamed/batched list results",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Stray literal `}` in the `getGrafanaRuleKey` template string (FilterView.tsx line 209) produces slightly malformed keys and could hinder debugging",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Delete menu item in AlertRuleMenu.tsx is gated by `rulerRule &&` even though `canDelete` can be true via the prom-rule ability fallback, so users with delete permission cannot delete rules from the list view (only from the rule detail page)",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Misleading test descriptions in RuleDetails.test.tsx (lines 63-83) state 'Should not render Edit/Delete button for users with the update/delete permission', which reads like a permission regression rather than the intentional removal of those buttons",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/90045": {
+    "greptile-v4-1": [
+      {
+        "text": "Create storage failure calls recordLegacyDuration instead of recordStorageDuration, attributing failure to wrong store",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Update storage failure calls recordLegacyDuration instead of recordStorageDuration, misattributing error metric",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "DeleteCollection legacy duration is recorded with recordStorageDuration instead of recordLegacyDuration, causing legacy metrics to appear as storage metrics",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "All four async goroutines derive timeout context from the incoming request context, so legacy writes are cancelled as soon as the HTTP response is sent",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "klog.NewContext is called with d.Log instead of the enriched log, so name/kind/method fields are missing from Delete log lines",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Delete's recordStorageDuration call passes resource name instead of options.Kind, creating a high-cardinality metric label",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/107534": {
+    "greptile-v4-1": [
+      {
+        "text": "`applyTemplateVariables` is applied twice: once upfront in query splitting and again inside `DataSourceWithBackend.query()`. For parsed log queries with active ad hoc filters, `addFilterAsLabelFilter` has no duplicate guard, so duplicate label filters are appended to each sub-request. Avoid re-applying template variables or strip filters before calling `datasource.runQuery`.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "In the shard-split path, `applyTemplateVariables` is applied three times: in `runShardSplitQuery`, again in `runSplitQuery` for each shard group, and a third time in `DataSourceWithBackend.query()`. This causes repeated ad hoc label filters for parsed log queries.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The `toHaveBeenCalledTimes(5)` assertion encodes the redundant multi-pass `applyTemplateVariables` behavior rather than the intended query output. Removing the redundant calls would break the test even though behavior improves; assert the interpolated query result instead.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/79265": {
+    "greptile-v4-1": [
+      {
+        "text": "CountDevices and the subsequent INSERT run in separate database sessions without a transaction, so concurrent goroutines can both observe count < deviceLimit and insert, exceeding the device limit; the count check and insert need to be atomic.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "localCache.SetDefault is called in tagDeviceUI before CreateOrUpdateDevice succeeds, so a device that hits ErrDeviceLimitReached is still cached; its first request is rejected but subsequent requests within the 29-minute TTL bypass the DB check and the device limit.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "AnonymousDeviceLimit is an int64 defaulting to 0 and always serializes as 0 when no limit is configured, while the TypeScript type is number | undefined; code checking !== undefined treats 0 as an active limit. Either serialize an unset limit as null with *int64 or change the TS type/guard.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "updateDevice returns ErrDeviceLimitReached whenever rowsAffected == 0, conflating a never-seen device with an expired device whose updated_at is outside the 30-day window; expired devices trying to re-register produce the same error as new over-limit devices.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "anonymousDeviceExpiration is duplicated in anonstore/database.go and the API file; if the values drift, the device listing window and limit-enforcement window will silently disagree. Export/import a shared constant.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/7": {
+    "greptile-v4-1": [
+      {
+        "text": "In desktop/topic-post.scss line 291, the primary and secondary lightness values were accidentally swapped: `scale-color($primary, $lightness: 70%)` should be `30%` for the light theme, silently changing the color of `.topic-meta-data h5 a` (post attribution usernames) from a moderately dark tone to a washed-out light one.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/grafana/grafana/pull/76186": {
+    "greptile-v4-1": [
+      {
+        "text": "TestLogger.FromContext in pkg/plugins/log/fake.go returns a brand-new TestLogger instance (via NewTestLogger) instead of returning the receiver f, so log calls routed through FromContext are lost and the original TestLogger's counters remain zero; it should return f to preserve existing state and make the fake behave like the real logger.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/10": {
+    "greptile-v4-1": [
+      {
+        "text": "SQL injection via raw string interpolation of the host value in the migration's INSERT statement; sanitize or quote the value before executing SQL",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Nil dereference in EmbeddableHostsController#update and #destroy because .where(id:).first can return nil, causing NoMethodError/500 instead of a 404",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "EmbeddingSerializer uses embed: :ids without include: true, omitting sideloaded embeddable_hosts objects and breaking client-side hydration",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "rest.js uses non-regex String#replace to convert underscores to hyphens, replacing only the first underscore and failing to match ADMIN_MODELS entries with multiple underscores",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/3": {
+    "greptile-v4-1": [
+      {
+        "text": "When SiteSetting.call_discourse_hub? is true, users_controller.rb calls user.valid? before user.save, so EmailValidator#validate_each runs twice and BlockedEmail.should_block? increments match_count twice per blocked registration attempt, inflating statistics by 2×.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "In CreateAccountController, Em.A([]) is defined directly on the class body, creating a single mutable array shared across all controller instances, so rejected emails from one instance leak into others; initialize it per instance in init.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The client caches rejected emails using the server-normalized (lowercased/trimmed) value from result.values.email, but emailValidation checks rejectedEmails.contains(email) against the raw user input, so a differently-cased re-submission bypasses the client-side guard; normalize the email before the contains check.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The file is missing a trailing newline at end of file, which will cause noisy diffs and may trigger linter warnings.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/8": {
+    "greptile-v4-1": [
+      {
+        "text": "add_members and remove_member use params.require(:group_id), but member routes under resources :groups provide params[:id], causing ActionController::ParameterMissing on real requests",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "totalPages calculation Math.floor(user_count / limit) + 1 overcounts by one when user_count is an exact multiple of limit, creating a phantom page",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "remove_member controller spec uses xhr :put instead of :delete for the DELETE route",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Stray closing </div> tag inside a <table> in group/members.hbs causes invalid HTML and potential rendering issues",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/2": {
+    "greptile-v4-1": [
+      {
+        "text": "Nil dereference in unsubscribe action: TopicUser.find_by returns nil when no topic_users row exists, so calling tu.notification_level raises NoMethodError and causes a 500 error",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "GET unsubscribe routes perform state-mutating database writes, so email link scanners and prefetchers can unintentionally change notification levels",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Typo in computed property name stopNotificiationsText (extra 'i') in topic-unsubscribe controller",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "List-Unsubscribe email header still only advertises user_preferences_url and omits the new per-topic unsubscribe URL",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/5": {
+    "greptile-v4-1": [
+      {
+        "text": "`-ms-align-items` is not a valid CSS property; the correct IE vendor-prefixed property is `-ms-flex-align`, which is already declared, so this line is silently ignored and adds CSS noise",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`align-items:$alignment;` is missing a space after the colon, inconsistent with other property declarations in the file",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`.small-action button` still uses `float: right`, which is ignored inside the newly flex-enabled `.small-action` container, causing the button to no longer be right-aligned; replace with `margin-left: auto`",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/6": {
+    "greptile-v4-1": [
+      {
+        "text": "`website_host` guard only checks `nil?`, so an empty string host (e.g. from `file:///path` or `data:` URIs) is not caught; the method returns `\"\"` and `include_website_name` still returns true, causing `website_name: \"\"` to be serialized unnecessarily. Should use `blank?`.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`\".\" << website_host` uses the mutating shovel operator on a string literal, which can raise `FrozenError` if string literals are frozen; prefer `+` or interpolation for clarity and safety.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`URI(website.to_s)` is parsed up to three times per call (once for `.host`, then twice for `.path`); parse once and cache the result to avoid redundant parsing.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The `elsif` sibling-subdomain branch (same segment count and more than two segments, e.g. `www.example.com` vs `forum.example.com`) has no spec coverage; add tests for both the matching-parent-domain (show path) and differing-parent-domain (show host only) variants.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/4": {
+    "greptile-v4-1": [
+      {
+        "text": "XSS vulnerability: `request.referer` is interpolated directly into a JavaScript string literal without escaping in app/views/layouts/embed.html.erb; a crafted Referer header containing `'` or `</script>` allows arbitrary script injection. Should use `j` (escape_javascript) to sanitize.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Invalid Ruby syntax in app/views/embed/best.html.erb: `<%- end if %>` is not valid Ruby — `end` cannot take a statement modifier, so it raises a SyntaxError and prevents the template from rendering. The trailing `if` should be removed.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Weak origin check in app/assets/javascripts/embed.js: `discourseUrl.indexOf(e.origin) === -1` uses substring matching, so an attacker origin that is a prefix of discourseUrl (e.g. `https://discourse.example.co` vs `https://discourse.example.com/`) bypasses the guard. Should compare origins exactly with `e.origin !== new URL(discourseUrl).origin`.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "NoMethodError crash in app/jobs/scheduled/poll_feed.rb: `i.content` can be `nil` for RSS/Atom items lacking a `<content>` element, and calling `.scrub` on nil halts the feed import. Should guard against nil or fall back to summary.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Port handling bug in `absolutize_urls` in app/models/topic_embed.rb: the check `uri.port != 80 && uri.port != 443` drops the port whenever either standard port is present regardless of scheme, so e.g. `http://` on port 443 loses its port. Should be scheme-aware: only omit port 80 for http and port 443 for https.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/ai-code-review-evaluation/discourse-graphite/pull/1": {
+    "greptile-v4-1": [
+      {
+        "text": "Duplicate `self.downsize` method definition shadows the 4-arg overload, causing existing callers such as `app/jobs/regular/resize_emoji.rb` to raise `ArgumentError` because only the 3..4 arg version remains active.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`tempfile.size` reads the stale file descriptor size after ImageMagick replaces the file in-place, so the downsize loop always runs all 5 iterations even when the size target is already met. Use `File.size(tempfile.path)` instead.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Hardcoded 10 MB client-side limit overrides the type-specific admin setting for non-image uploads, silently ignoring `max_attachment_size_kb` and allowing large attachments to bypass the configured size guard.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The downsize loop does not exit early when `OptimizedImage.downsize` returns falsy, so failures such as unsupported formats still cause all remaining iterations to run without progress.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/14943": {
+    "greptile-v4-1": [
+      {
+        "text": "The retryCount: { gt: 1 } branch in the deleteMany OR clause lacks a method: WorkflowMethods.SMS filter, so reminders of any method whose retryCount exceeds 1 would be deleted, risking silent data loss for non-SMS reminders if retryCount is incremented elsewhere",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The prisma.workflowReminder.update call inside the catch block is unguarded; if it throws, the error propagates out of the catch and can abort the entire for loop, leaving subsequent reminders unprocessed",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/22532": {
+    "greptile-v4-1": [
+      {
+        "text": "deleteCacheMutation does not invalidate the connectedCalendars query on success, leaving the dropdown showing a stale cacheUpdatedAt timestamp until manual refresh",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "deleteCache.handler.ts throws a plain Error instead of TRPCError, causing clients to receive a generic 500 rather than the intended NOT_FOUND/FORBIDDEN status",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "CalendarCacheRepository is instantiated directly in connectedCalendars.handler.ts, bypassing the CalendarCache factory that checks the calendar-cache feature flag and returns a mock when disabled",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Date formatting in CredentialActionsDropdown hardcodes the \"en-US\" locale instead of using the user's locale or the runtime default",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "updateManyByCredentialId is called with an empty data object, only bumping SelectedCalendar.updatedAt and causing unnecessary DB writes on every webhook refresh",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/11059": {
+    "greptile-v4-1": [
+      {
+        "text": "Webhook handler lacks an HTTP method guard and accepts all verbs; GET/PUT/DELETE requests with an empty body cause zod.parse to throw a 500 instead of a clean rejection — add a method check before the auth check",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "symmetricDecrypt and JSON.parse exceptions are unhandled, so malformed or tampered keys payloads return a 500 instead of a 4xx — wrap both in try/catch and return res.status(400)",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Google Calendar token refresh path returns the wrong response shape: refreshOAuthTokens returns a raw fetch Response with no .data property, so res?.data is undefined and token.access_token throws a TypeError that is swallowed, making token refresh silently a no-op when credential sync is enabled — read the body via res.json() when the sync path is taken",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Fallback writes the literal string \"refresh_token\" to the DB when the sync response omits refresh_token, corrupting the stored credential so future non-sync OAuth refreshes fail with invalid_grant — omit the field or preserve the existing value",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "minimumTokenResponseSchema computed property keys collapse to identical strings so the expiry field is never validated; use .passthrough() on a minimal base schema instead",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Salesforce getClient calls the Salesforce token endpoint directly rather than wrapping it in refreshOAuthTokens, excluding Salesforce from credential sync even though parseRefreshTokenResponse was added",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/22345": {
+    "greptile-v4-1": [
+      {
+        "text": "Non-deterministic ordering from findAllByTeamIds without an orderBy clause makes the expected userIds array in the org-scope Prisma.sql assertion flaky",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Non-deterministic ordering from findAllByParentId without an orderBy clause makes the expected team-IDs array ordering in the org-scope assertion unreliable",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "buildTeamAuthorizationCondition omits the isTeamBooking = false branch when the team has no members, creating an untested behavioral change from the previous implementation",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/8330": {
+    "greptile-v4-1": [
+      {
+        "text": "`end` is computed from `slotStartTime` instead of `slotEndTime`, so slots that start within working hours but extend past the end are not blocked",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`dayjs(...) === dayjs(...)` uses object reference comparison and always returns false, so the empty-override guard never triggers; use `.isSame()` instead",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "UTC offset sign is negated with `utcOffset() * -1`, moving time in the wrong direction and causing incorrect day-boundary and slot-range comparisons for non-UTC organizers",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Working-hours logic uses `find` to reject a slot if it is outside any single working-hour entry, instead of allowing it if at least one entry fully contains the slot; multi-window schedules are rejected incorrectly",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/7232": {
+    "greptile-v4-1": [
+      {
+        "text": "Single try/catch wraps the entire cancellation loop, so if client.request() throws for any reminder, the loop exits immediately and all subsequent reminders are never deleted from the DB; they will be retried on the next CRON run and may indefinitely block the batch, allowing emails to be sent instead of cancelled.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "When immediateDelete=true and referenceId is non-null, the SendGrid cancellation succeeds but the function returns without deleting or updating the WorkflowReminder DB row, leaving a stale reminder that later gets marked cancelled=true and can feed an already-cancelled batch_id back to the CRON.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The remindersToCancel query fetches all cancelled WorkflowReminder rows without filtering by method: WorkflowMethods.EMAIL, so it could eventually pass non-email identifiers such as Twilio SIDs to the SendGrid batch-cancel API if SMS cancellation behavior changes.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/10967": {
+    "greptile-v4-1": [
+      {
+        "text": "In EventManager.ts, accessing `mainHostDestinationCalendar.integration` throws a TypeError when `evt.destinationCalendar` is null, undefined, or an empty array, affecting standard bookings with no destination calendar set.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "In GoogleCalendarService.updateEvent, the `selectedCalendar` fallback branch searches for `externalId === externalCalendarId` while `externalCalendarId` is falsy, yielding `undefined` instead of `\"primary\"` and breaking Google Calendar event updates.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "In handleNewBooking.ts, `evt.destinationCalendar?.push(...teamDestinationCalendars)` silently does nothing when `evt.destinationCalendar` is null, dropping team-member destination calendars for collective events.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/14740": {
+    "greptile-v4-1": [
+      {
+        "text": "Authorization check in addGuests.handler.ts uses `&&` instead of `||` in `isTeamAdminOrOwner`, so team admins who are not owners are silently denied access.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The `guests` input array is not deduplicated before `createMany`, allowing duplicate `Attendee` rows for the same email via direct API calls.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`multiEmailValue` is initialized to `[\"\"]`, so the early-return guard on empty length never triggers and clicking Add immediately shows a uniqueness/validity error.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "The caught `err` in the add-guests email sending try/catch is silently swallowed instead of being logged, hiding email-delivery failures.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "`ZAddGuestsInputSchema` is defined inside the component body and recreated on every render instead of being moved to module scope.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/8087": {
+    "greptile-v4-1": [
+      {
+        "text": "Dynamic imports in packages/app-store/index.ts are evaluated eagerly in the object literal, so all 28 app bundles load in parallel at startup instead of being lazily loaded; use thunk functions like `() => import(...)` and call them at access time.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "packages/app-store/vital/lib/reschedule.ts uses `forEach(async ...)`, discarding returned Promises so calendar/video event deletions become fire-and-forget and errors escape the outer try/catch as unhandled rejections; use `for...of` with `await`.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "packages/app-store/wipemycalother/lib/reschedule.ts uses `forEach(async ...)`, causing calendar/video deletions to run detached and errors to be silently lost; use `for...of` with `await`.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "packages/trpc/server/routers/viewer/bookings.tsx uses `forEach(async ...)`, so calendar and video event deletions are not awaited and later code such as sending the reschedule email runs before deletions complete; errors inside the callbacks are silently lost.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  },
+  "https://github.com/calcom/cal.com/pull/10600": {
+    "greptile-v4-1": [
+      {
+        "text": "Case-sensitive backup code comparison in packages/features/auth/lib/next-auth-options.ts: user-supplied backup code is not lowercased before indexOf against stored lowercase hex codes, so uppercase input fails and can lock out users.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Case-sensitive backup code comparison in apps/web/pages/api/auth/two-factor/totp/disable.ts: user-supplied backup code is not lowercased before indexOf, so uppercase input fails when disabling 2FA.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "Exported function in apps/web/components/auth/BackupCode.tsx is named TwoFactor instead of BackupCode, causing misleading navigation and stack traces.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      },
+      {
+        "text": "resetState in apps/web/components/settings/EnableTwoFactorModal.tsx does not clear backupCodes or backupCodesUrl, leaving stale state and a stale object URL after cancellation.",
+        "path": null,
+        "line": null,
+        "source": "extracted"
+      }
+    ]
+  }
+}
