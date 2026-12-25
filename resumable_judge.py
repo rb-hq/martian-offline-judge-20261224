@@ -5,6 +5,7 @@ Checkpoints after every response; no automatic ambiguous retries.
 """
 import argparse, asyncio, hashlib, json, os, pathlib, sys, time, collections
 import fcntl
+from strict_responses import StrictResponsesClient,OperationJournal,operation
 from code_review_benchmark import step2_extract_comments as ex
 from code_review_benchmark import step2_5_dedup_candidates as de
 from code_review_benchmark import step3_judge_comments as ju
@@ -18,14 +19,24 @@ def h(s): return hashlib.sha256(s.encode()).hexdigest()
 class Stop(Exception): pass
 PIN='2fe7cc4fb993801774b1d39ab7066be6105692b7'
 DEFERRED=set()
+STRICT_TOOLS={'raw-codex','claude-code'}
+def transported(client,tool,out):
+    client=client.with_options(max_retries=0,timeout=120)
+    if tool not in STRICT_TOOLS:return client
+    if os.environ.get('MARTIAN_MODEL')!='deepseek-flash' or os.environ.get('MARTIAN_BASE_URL')!='https://api.promplate.dev/v1':
+        raise Stop('unexpected strict judge destination')
+    return StrictResponsesClient(client,OperationJournal(out/('strict-receipts-'+tool+'.jsonl'),tool))
+
 def bound(out,stage,tool,case,payload):
     path=out/('fingerprints-'+tool+'.json'); values=load(path); key=stage+'|'+case
-    digest=h(json.dumps({'pin':PIN,'model':os.environ.get('MARTIAN_MODEL','deepseek-flash'),'tool':tool,'stage':stage,'input':payload},sort_keys=True,ensure_ascii=False))
+    fp={'pin':PIN,'model':os.environ.get('MARTIAN_MODEL','deepseek-flash'),'tool':tool,'stage':stage,'input':payload}
+    if tool in STRICT_TOOLS:fp['transport']='strict-responses-v1'
+    digest=h(json.dumps(fp,sort_keys=True,ensure_ascii=False))
     if key in values and values[key]!=digest:raise Stop('checkpoint input changed: '+key)
     if key not in values:values[key]=digest;save(path,values)
 
 async def stage_extract(data,tool,out,sem):
-    path=out/'candidates.json'; c=load(path); client=ex.CandidateExtractor(); client.client=client.client.with_options(max_retries=0,timeout=120)
+    path=out/'candidates.json'; c=load(path); client=ex.CandidateExtractor(); client.client=transported(client.client,tool,out)
     jobs=[]
     for case,v in data.items():
         if case in DEFERRED:continue
@@ -37,7 +48,9 @@ async def stage_extract(data,tool,out,sem):
             if len(text.strip())>=20:jobs.append((case,text))
     async def one(case,comment):
         async with sem:
-            r=await client.call_llm(ex.EXTRACT_PROMPT.format(comment=comment),max_retries=1)
+            prompt=ex.EXTRACT_PROMPT.format(comment=comment)
+            with operation('extract',case,h(case+'\0'+tool+'\0'+prompt)):
+                r=await client.call_llm(prompt,max_retries=1)
             issues=r.get('issues')
             if r.get('error') or not isinstance(issues,list) or any(not isinstance(v,str) for v in issues):
                 raise Stop(f'extract invalid or missing result {case}')
@@ -50,14 +63,15 @@ async def stage_extract(data,tool,out,sem):
     finally:await client.client.close()
 async def stage_dedup(tool,out,sem):
     c=load(out/'candidates.json');path=out/'dedup_groups.json';g=load(path);de.MAX_RETRIES=1;de.LLM_CALL_TIMEOUT=120
-    client=de.DedupLLM();client.client=client.client.with_options(max_retries=0,timeout=120)
+    client=de.DedupLLM();client.client=transported(client.client,tool,out)
     for u,t in c.items():
         if u not in DEFERRED and tool in t:bound(out,'dedup',tool,u,[de.DEDUP_PROMPT,[x['text'] for x in t[tool] if x.get('text')]])
     jobs=[(u,[x['text'] for x in t[tool] if x.get('text')]) for u,t in c.items() if u not in DEFERRED and tool in t and tool not in g.get(u,{})]
     jobs=[(u,x) for u,x in jobs if len(x)>=de.MIN_CANDIDATES]
     async def one(case,texts):
         async with sem:
-            r=await client.dedup_candidates(texts,de.DEDUP_PROMPT)
+            with operation('dedup',case,h(case+'\0'+tool+'\0'+json.dumps(texts,ensure_ascii=False))):
+                r=await client.dedup_candidates(texts,de.DEDUP_PROMPT)
             if r is None:raise Stop(f'dedup missing validated response {case}')
             if sorted(i for gg in r for i in gg)!=list(range(len(texts))):raise Stop(f'invalid dedup partition {case}')
             g.setdefault(case,{})[tool]=r;save(path,g);print('dedup',tool,case,flush=True)
@@ -74,7 +88,7 @@ async def stage_judge(data,tool,out,sem):
             try: row=json.loads(line);pairs[row['id']]=row['result']
             except json.JSONDecodeError:raise Stop('incomplete pair checkpoint; preserve and inspect')
     ju.LLM_CALL_TIMEOUT=120
-    judge=ju.LLMJudge();judge.client=judge.client.with_options(max_retries=0,timeout=120)
+    judge=ju.LLMJudge();judge.client=transported(judge.client,tool,out)
     class Cached:
         def __init__(self,case):self.case=case;self.occurrences=collections.Counter()
         async def match_comment(self,golden,candidate):
@@ -84,7 +98,8 @@ async def stage_judge(data,tool,out,sem):
             key=h(base+'\0'+str(ordinal))
             if key in pairs:return pairs[key]
             async with sem:
-                r=await judge.call_llm(prompt,max_retries=1)
+                with operation('judge',self.case,key):
+                    r=await judge.call_llm(prompt,max_retries=1)
                 valid=not r.get('error') and type(r.get('match'))is bool and type(r.get('confidence'))in (int,float) and 0<=r['confidence']<=1 and isinstance(r.get('reasoning'),str)
                 if not valid:return {'error':'invalid or missing judge response'}
                 pairs[key]=r
@@ -109,6 +124,11 @@ async def stage_judge(data,tool,out,sem):
 async def main(args):
     data=load(pathlib.Path('results/benchmark_data.json'));out=pathlib.Path('results')/os.environ.get('MARTIAN_MODEL','deepseek-flash')
     assert sum(r['tool']==args.tool for v in data.values() for r in v['reviews'])==50
+    if args.tool in STRICT_TOOLS:
+        marker=load(out/('strict-attempt-'+args.tool+'.json'))
+        expected={'tool':args.tool,'workflow_run':os.environ.get('GITHUB_RUN_ID',''),'workflow_attempt':os.environ.get('GITHUB_RUN_ATTEMPT',''),'workflow_head':os.environ.get('GITHUB_SHA',''),'benchmark_data_sha256':hashlib.sha256(pathlib.Path('results/benchmark_data.json').read_bytes()).hexdigest(),'status':'pending'}
+        if marker!=expected or not expected['workflow_run'] or not expected['workflow_attempt'] or not expected['workflow_head']:
+            raise Stop('strict judge has no matching durable launch marker')
     deferred_file=out/'deferred-cases.json'
     if deferred_file.exists():
         deferred=load(deferred_file,[])

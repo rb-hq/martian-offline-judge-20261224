@@ -17,10 +17,14 @@ def git(*args, **kwargs):
 
 
 def allowed(tool):
-    return {
+    paths = {
         "candidates.json", "dedup_groups.json", "evaluations.json", "deferred-cases.json", "coverage.json",
         f"fingerprints-{tool}.json", f"pair-checkpoints-{tool}.jsonl",
     }
+    if tool in {"raw-codex", "claude-code"}:
+        paths.add(f"strict-receipts-{tool}.jsonl")
+        paths.add(f"strict-attempt-{tool}.json")
+    return paths
 
 
 def ref_for(tool):
@@ -89,7 +93,7 @@ def restore(tool, output, state):
     state.write_text(tip or "")
 
 
-def save(tool, output, state):
+def save(tool, output, state, *, update_state=False):
     ref = ref_for(tool)
     if output.is_symlink():
         raise ValueError("checkpoint output must not be a symlink")
@@ -134,6 +138,7 @@ def save(tool, output, state):
     git("push", "--atomic", f"--force-with-lease={ref}:{old}", "origin", f"{commit}:{ref}")
     if remote_tip(ref) != commit:
         raise ValueError("published checkpoint ref did not match its commit")
+    if update_state:state.write_text(commit)
     print(f"Saved {ref} at {commit}", flush=True)
 
 

@@ -1,0 +1,52 @@
+name: Strict judge transport synthetic validation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict-mock:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: withmartian/code-review-benchmark
+          ref: 2fe7cc4fb993801774b1d39ab7066be6105692b7
+          path: upstream
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+      - name: Install exact upstream dependencies
+        working-directory: upstream/offline
+        run: uv sync --frozen --python 3.14
+      - name: Scoring preflight rejects missing and mismatched inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYTEST'
+          from verify_strict_judge_input import validate
+          for tool in ('raw-codex','claude-code'):
+              try:
+                  validate(tool,b'{}',{})
+              except ValueError:
+                  pass
+              else:
+                  raise AssertionError('mismatched strict data accepted')
+          PYTEST
+          scratch=$(mktemp -d)
+          trap 'rm -rf "$scratch"' EXIT
+          for tool in raw-codex claude-code; do
+            if (cd "$scratch" && python3 "$GITHUB_WORKSPACE/verify_strict_judge_input.py" "$tool" >/dev/null 2>&1); then
+              echo "Strict preflight accepted missing data"; exit 1
+            fi
+          done
+      - name: Real pinned SDK and official rubric with synthetic HTTP transport only
+        env:
+          REQUIRE_PINNED_SDK: '1'
+          REQUIRE_OFFICIAL_RUBRIC: '1'
+          PYTHONPATH: upstream/offline
+        run: upstream/offline/.venv/bin/python -m unittest -v test_strict_responses test_strict_judge_attempt

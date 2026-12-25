@@ -51,13 +51,23 @@ jobs:
       - name: Install exact upstream dependencies
         working-directory: upstream/offline
         run: uv sync --frozen --python 3.14
+      - name: Strict transport zero-model regression
+        if: matrix.tool == 'raw-codex' || matrix.tool == 'claude-code'
+        shell: bash
+        env:
+          REQUIRE_PINNED_SDK: '1'
+          REQUIRE_OFFICIAL_RUBRIC: '1'
+          PYTHONPATH: upstream/offline
+        run: upstream/offline/.venv/bin/python -m unittest test_strict_responses test_strict_judge_attempt
       - name: Initialize selected checkpoint
         id: checkpoint
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir -p upstream/offline/results/deepseek-flash
-          cp resumable_judge.py upstream/offline/
+          cp resumable_judge.py strict_responses.py upstream/offline/
           python3 checkpoint_refs.py restore --tool "$TOOL" \
             --output upstream/offline/results/deepseek-flash --state "$RUNNER_TEMP/martian-checkpoint-$TOOL"
           case "$TOOL" in
@@ -66,7 +76,17 @@ jobs:
               cp "$TOOL-benchmark-data.json" upstream/offline/results/benchmark_data.json
               ;;
           esac
+          case "$TOOL" in
+            raw-codex|claude-code)
+              python3 verify_strict_judge_input.py "$TOOL"
+              gh auth setup-git --hostname github.com
+              python3 strict_judge_attempt.py begin --tool "$TOOL" \
+                --output upstream/offline/results/deepseek-flash --state "$RUNNER_TEMP/martian-checkpoint-$TOOL" \
+                --data upstream/offline/results/benchmark_data.json
+              ;;
+          esac
       - name: Score selected tool with exact official prompts
+        id: score
         working-directory: upstream/offline
         shell: bash
         env:
@@ -75,7 +95,14 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$MARTIAN_API_KEY"
-          .venv/bin/python resumable_judge.py --tool "$TOOL" --concurrency 5
+          case "$TOOL" in
+            raw-codex|claude-code)
+              .venv/bin/python resumable_judge.py --tool "$TOOL" --concurrency 3
+              ;;
+            *)
+              .venv/bin/python resumable_judge.py --tool "$TOOL" --concurrency 5
+              ;;
+          esac
       - name: Save public benchmark checkpoints
         if: always() && steps.checkpoint.outcome == 'success'
         shell: bash
@@ -84,5 +111,14 @@ jobs:
         run: |
           set -euo pipefail
           gh auth setup-git --hostname github.com
-          python3 checkpoint_refs.py save --tool "$TOOL" \
-            --output upstream/offline/results/deepseek-flash --state "$RUNNER_TEMP/martian-checkpoint-$TOOL"
+          case "$TOOL" in
+            raw-codex|claude-code)
+              python3 strict_judge_attempt.py finish --tool "$TOOL" \
+                --output upstream/offline/results/deepseek-flash --state "$RUNNER_TEMP/martian-checkpoint-$TOOL" \
+                --data upstream/offline/results/benchmark_data.json --outcome "${{ steps.score.outcome }}"
+              ;;
+            *)
+              python3 checkpoint_refs.py save --tool "$TOOL" \
+                --output upstream/offline/results/deepseek-flash --state "$RUNNER_TEMP/martian-checkpoint-$TOOL"
+              ;;
+          esac
