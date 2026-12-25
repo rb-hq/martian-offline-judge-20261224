@@ -1,1 +1,1 @@
-{"benchmark_data_sha256":"c72311958383f6333c2cc3b72ecb055853759f08ffaff610317c6f81dafdcc2f","status":"pending","tool":"claude-code","workflow_attempt":"1","workflow_head":"1f5f3a0e32259d00e6d946567883ce87b8ebfd8f","workflow_run":"51703316238"}
+{"benchmark_data_sha256":"c72311958383f6333c2cc3b72ecb055853759f08ffaff610317c6f81dafdcc2f","status":"completed","tool":"claude-code","workflow_attempt":"1","workflow_head":"1f5f3a0e32259d00e6d946567883ce87b8ebfd8f","workflow_run":"51703316238"}

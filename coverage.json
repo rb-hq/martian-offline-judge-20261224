@@ -1,0 +1,7 @@
+{
+  "tool": "claude-code",
+  "expected": 50,
+  "valid": 50,
+  "deferred": [],
+  "complete": true
+}
