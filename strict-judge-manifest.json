@@ -1,0 +1,157 @@
+{
+  "judge_pin": "2fe7cc4fb993801774b1d39ab7066be6105692b7",
+  "judge_model": "deepseek-flash",
+  "baseline_blob": "4884917f2a943c27842a989feac8c6f2b4491de7",
+  "strict_harnesses": [
+    "raw-codex",
+    "claude-code"
+  ],
+  "historical_proprietary_tools": [
+    "gitar-v2",
+    "cubic-v2",
+    "coderabbit",
+    "bugbot",
+    "copilot-v2",
+    "greptile-v4-1"
+  ],
+  "historical_promplate_tool": "promplate",
+  "cases_per_harness": 50,
+  "golden_comments": 173,
+  "canonical_selection_version": 3,
+  "strict_profile": "strict-two",
+  "unavailable_unscored_harnesses": [
+    "copilot-cli"
+  ],
+  "canonical_diff_audit": {
+    "source_evidence_sha256": "c7afed00b6701612dfd3282c0edc3b4bf21015f6217ac6c8cfcfc460b95ebfe3",
+    "harness_diff_manifest_blob": "a825a4331871e9ba63f1235729b6a5f58a6b9f9a",
+    "harness_diff_manifest_sha256": "f3769a90bc78be948dabd05f01460b180986bc1d9e3463a666f8673485c27e0a",
+    "method": "git-merge-base-three-dot-v1",
+    "corrected_cases": [
+      21,
+      24,
+      29,
+      34,
+      35,
+      40,
+      42,
+      44,
+      45
+    ],
+    "corrected_refs_by_harness": {
+      "raw-codex": 9,
+      "claude-code": 9
+    },
+    "standard_refs_by_harness": {
+      "raw-codex": 41,
+      "claude-code": 41
+    },
+    "proof_bearing_refs": 19,
+    "distinct_cases_with_verified_diff_hash": 10,
+    "independent_expected_patch_hash_cases": [
+      21,
+      24,
+      29,
+      34,
+      35,
+      40,
+      42,
+      44,
+      45
+    ],
+    "zero_model_full_index_proof": {
+      "run_id": 51693945509,
+      "head_sha": "1508420fe1222177f403e01c25531e547664ddac",
+      "receipt_sha256": "e7aa275218fb55f96450b5af7108e54fd8b0953013893182af94153b6bc9e542",
+      "prepare_case_blob": "afc678a563254f7f0788bc3b906bbb1a0024a5ab",
+      "workflow_blob": "f66797dcb5ea04e948b03d78f4e0872f69cb96cf"
+    },
+    "verified_patch_sha256_by_case": {
+      "6": "0c36b2df571d4c7b2a2e172787e79b0b64d5617c964859ff746c393194457530",
+      "21": "aeb1ed11afa3f71dc8b6945f770ecedd4b6d29479f47d0fecb927e7fa49a4e41",
+      "24": "87c1dc4ee4d77e0d37647ce8980ed59c7a24db5dc75cdb6089e3c015771d94f6",
+      "29": "2b5d6b6029df6011f7d215054ec478a01863524e18af2982cb4c718619520c77",
+      "34": "a3ebec022a91f404a54391d4fb4478d54f0e7d1d682b28aa13836a310cffa3bd",
+      "35": "2b697e9a280dee0a5dac907f8a88e122f4847478b042e823a4ed28c5ef6563a2",
+      "40": "4b7ba22d22438ddcf602d77703c3bc9c602ef5ecc466f54d096a3c0a960bc288",
+      "42": "01cbe07dbcad25db0efba880e8a9467282b0976efb2c52d9fa558db1fb817342",
+      "44": "511786fb2893456e8b6f305297b68cab9791697bb16cea9b638158e2ff1b6433",
+      "45": "2173e62fdb2badeb063a9b54adbcab3ea1acc0c03c85c50663eae42a6436a779"
+    },
+    "canonical_snapshot_sha256": "f8baffdb138e41c473b932be81bd820a9c41c83751a9d92409a3846abdb8eb61",
+    "old_provisional_snapshot_sha256": "cc0a98e3a48dc29812f27053e8e23d617f1b75c8d1ba7aeac8350baa5a26f702",
+    "old_provisional_cases": 16,
+    "original_matrix_run": 51673750435,
+    "terminal_inventory": {
+      "old_run_sha256": "65d2eba857e22d72e6cb6870d1a072a3e031060ac79ab4c25f28515114b2c4cd",
+      "old_ref_tips_sha256": "3a63dc6abccb19ca783009f4e3f1760ac2533ddcc27cfd35b7b1f65893278e56",
+      "repair_run_id": 51696241672,
+      "repair_head": "1508420fe1222177f403e01c25531e547664ddac",
+      "repair_run_sha256": "d0332568d17e920f499a52a4cfc66905fc2b0af74d1455915a1adf6cb8fe422b",
+      "repair_ref_tips_sha256": "2017db198268cac92437969974de83e65b5601258a9da14609485f87dd0d88fc",
+      "repair_cases": 19
+    },
+    "old_provisional_ledger_report": {
+      "inference_receipts": 999,
+      "settled_ds": 999,
+      "settled_other": 0,
+      "missing_or_ambiguous": 0,
+      "not_settled_or_usage_missing": 0,
+      "duplicate_claim": 0,
+      "all_observed_inference_settled_ds": true
+    },
+    "excluded_failed_inference_report": {
+      "known_receipts": {
+        "inference_receipts": 7,
+        "settled_ds": 7,
+        "settled_other": 0,
+        "missing_or_ambiguous": 0,
+        "not_settled_or_usage_missing": 0,
+        "duplicate_claim": 0,
+        "all_observed_inference_settled_ds": true
+      },
+      "reported_failed_raw6_requests": 48,
+      "verified_failed_raw6_tail_requests": 5,
+      "unattributed_failed_raw6_requests": 43,
+      "verified_failed_copilot_attempt_requests": 2,
+      "scored_cases": 0,
+      "interpretation": "Known exact failed-attempt receipts only; 43 earlier raw6 and one other repair-window row remain unattributed."
+    },
+    "combined_inference_receipts": 6221,
+    "combined_settled_ds": 6221,
+    "cross_generation_duplicate_claim": 0
+  },
+  "strict_ledger_report": {
+    "inference_receipts": 5215,
+    "settled_ds": 5215,
+    "settled_other": 0,
+    "missing_or_ambiguous": 0,
+    "not_settled_or_usage_missing": 0,
+    "duplicate_claim": 0,
+    "all_observed_inference_settled_ds": true,
+    "strict_cases": 100,
+    "strict_cases_by_harness": {
+      "raw-codex": 50,
+      "claude-code": 50
+    },
+    "ranking_ready": true
+  },
+  "ledger_provenance": {
+    "mode": "verified-immutable-commitment-chain-v1",
+    "chain_sha256": "318ed157d164918b9d919ade73b8fb4d41eb887e026cd896e83e17ce18814457",
+    "cases": 116,
+    "source_receipts": 41,
+    "public_trace_digests_unique": 6221,
+    "public_charge_digests_unique": 2784,
+    "canonical_inference_by_harness": {
+      "raw-codex": 2321,
+      "claude-code": 2894
+    },
+    "pilot_disjoint_snapshot_exception": true,
+    "fresh_wallet_row_export": false
+  },
+  "dataset_sha256": {
+    "raw-codex": "d7a88ddb0478e5fd0855df5e510bb7f8a63c20245c0c03ec458b93ae124a196f",
+    "claude-code": "c72311958383f6333c2cc3b72ecb055853759f08ffaff610317c6f81dafdcc2f"
+  }
+}
